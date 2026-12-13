@@ -1,0 +1,143 @@
+/* Tabs — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-tabs {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-tabs--vertical { flex-direction: row; gap: calc(var(--spacing) * 4); }
+
+.ds-tabs__list {
+  display: flex;
+  gap: calc(var(--spacing) * 1);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-tabs--vertical .ds-tabs__list {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: var(--border-width-thin) solid var(--color-border);
+  flex: 0 0 auto;
+}
+
+.ds-tabs__tab {
+  position: relative;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-tabs__tab:hover:not(:disabled) { color: var(--color-text); }
+
+.ds-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.ds-tabs__tab:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 선택 상태를 색만으로 전달하지 않는다 — 밑줄(또는 채움)을 함께 둔다. */
+.ds-tabs__tab[aria-selected="true"] { color: var(--color-primary); }
+
+.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--border-width-thin) * -1);
+  height: calc(var(--spacing) * 0.5);
+  background: var(--color-primary);
+}
+
+.ds-tabs--vertical.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
+  left: auto;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--border-width-thin) * -1);
+  width: calc(var(--spacing) * 0.5);
+  height: auto;
+}
+
+.ds-tabs--contained .ds-tabs__list { gap: 0; border-bottom: 0; }
+
+.ds-tabs--contained .ds-tabs__tab {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface);
+}
+
+.ds-tabs--contained .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-tabs__panel {
+  padding: calc(var(--spacing) * 4) 0;
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ds-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-tabs--sm .ds-tabs__tab { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+
+/* ── variant="pill", from Figma component set 237:2219 (Pill Tabs).
+   The track is opaque in all three states, so no canvas shows through. A
+   transparent 2 border is reserved on every pill and the padding is reduced by
+   2 per axis, so the focus border adds no layout shift while Figma's exact 8
+   and 12 insets hold in every state. The two neutral colors and the elevation
+   shadow are the student-approved exceptions and approximation in the plan. ── */
+
+.ds-tabs--pill .ds-tabs__list {
+  gap: 0;
+  border-bottom: 0;
+  padding: var(--spacing);
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-02);
+}
+
+.ds-tabs--pill .ds-tabs__tab {
+  flex: 1 1 0;
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+  border: var(--border-width-thick) solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+}
+
+.ds-tabs--pill .ds-tabs__tab:hover:not([aria-selected="true"]):not(:disabled) {
+  background: var(--color-surface-raised);
+}
+
+.ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-elevation-03);
+}
+
+.ds-tabs--pill .ds-tabs__tab:focus-visible {
+  background: var(--color-neutral-01);
+  border-color: var(--color-text);
+  outline: none;
+}

@@ -1,0 +1,161 @@
+/* Review — semantic/layout tokens only, except the two primitives the student
+   approved as C09 exceptions: the scale track (neutral-04) and the star fill
+   (primary-01). Neither has a semantic role and a literal would fail G10. */
+
+.ds-review {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-14pt-regular);
+  line-height: normal;
+}
+
+.ds-review--scale {
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-review__row {
+  display: flex;
+  align-items: center;
+}
+
+.ds-review__label {
+  flex: none;
+  width: calc(var(--spacing) * 43.5);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+.ds-review__track {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 26);
+  height: var(--spacing);
+  margin-left: calc(var(--spacing) * 3);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-04);
+}
+
+/* The fill width comes from the score as an inline percentage; only its color,
+   height and radius live here. */
+.ds-review__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+}
+
+.ds-review__value {
+  flex: none;
+  margin-left: calc(var(--spacing) * 3);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: calc(var(--spacing) * 6.5);
+}
+
+/* The palette has no 16 radius token, so the card radius is a spacing multiple. */
+.ds-review--review {
+  gap: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 133.75);
+  padding: calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+  background: var(--color-surface-raised);
+}
+
+.ds-review__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-review__author {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-review__avatar {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.ds-review__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-review__who {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  width: calc(var(--spacing) * 22.75);
+}
+
+.ds-review__name {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+.ds-review__date {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-border-strong);
+}
+
+.ds-review__rating {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing);
+  width: calc(var(--spacing) * 12);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+.ds-review__star {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* Figma insets the star path in its slot by 4.19% top, 6.28% left, and the
+   matching right and bottom percentages. */
+.ds-review__star svg {
+  position: absolute;
+  top: 4.19%;
+  left: 6.28%;
+  display: block;
+  width: 87.44%;
+  height: 83.47%;
+}
+
+/* This star is pink, unlike the Card and Button stars, so it cannot inherit
+   currentColor and takes its own approved primitive. */
+.ds-review__star path {
+  fill: var(--color-primary-01);
+}
+
+.ds-review__body {
+  margin: 0;
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}

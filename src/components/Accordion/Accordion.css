@@ -1,0 +1,105 @@
+/* Accordion — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma 208:3237 draws only a bottom divider per item, so the root carries no top
+   border. The metrics below are Figma's and apply to the base; the sm and lg
+   overrides at the end of this file still win at those two sizes. */
+.ds-accordion {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* Figma imgLine18 is a bare 628-wide line with no path element, so it is drawn as
+   the item's bottom border in the exact Figma color instead of an inline SVG.
+   That color has no semantic role, so it is referenced as a primitive under the
+   same C09 exception the student approved for the Button focus border. */
+.ds-accordion__item {
+  padding-bottom: calc(var(--spacing) * 6);
+  border-bottom: var(--border-width-thin) solid var(--color-neutral-04);
+}
+
+.ds-accordion__item--open {
+  padding-bottom: calc(var(--spacing) * 8);
+}
+
+.ds-accordion__heading { margin: 0; font-size: inherit; font-weight: inherit; }
+
+.ds-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--font-type-header-22pt-regular);
+  font-size: var(--text-type-header-22pt-regular);
+  font-weight: var(--font-weight-type-header-22pt-regular);
+  letter-spacing: var(--tracking-type-header-22pt-regular);
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+/* Figma gives the open state a 24 top padding on the title row that the closed
+   state does not have, and both read heights confirm it: the open variant closes
+   as 24 + 26 + 16 + 144 + 32 = 242 and the closed one as 26 + 24 = 50. Placed
+   before the sm and lg overrides so those two sizes keep their own padding. */
+.ds-accordion__item--open .ds-accordion__trigger {
+  padding-top: calc(var(--spacing) * 6);
+}
+
+.ds-accordion__trigger:hover:not(:disabled) { background: var(--color-surface-raised); }
+
+.ds-accordion__trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.ds-accordion__trigger:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-accordion__title { flex: 1 1 auto; min-width: 0; }
+
+.ds-accordion__chevron {
+  flex: 0 0 auto;
+  color: var(--color-text);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+/* Figma draws the identical downward chevron in both the Open and the Closed
+   variant, so there is no rotation. The transition above and the reduced-motion
+   guard below stay in place and become inert; removing them would be unrelated
+   cleanup, which this task rules out. */
+
+/* align=start 면 펼침 표시가 제목 앞에 온다. */
+.ds-accordion--start .ds-accordion__trigger { flex-direction: row-reverse; }
+
+/* Figma puts 16 between the title row and the content, inside the text column. */
+.ds-accordion__panel {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+.ds-accordion__content {
+  padding: 0;
+  color: var(--color-border-strong);
+  font-family: var(--font-type-body-copy-18pt-regular);
+  font-size: var(--text-type-body-copy-18pt-regular);
+  font-weight: var(--font-weight-type-body-copy-18pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-18pt-regular);
+  line-height: var(--leading-normal);
+}
+
+.ds-accordion--sm .ds-accordion__trigger { padding: calc(var(--spacing) * 3); }
+.ds-accordion--sm .ds-accordion__content { padding: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 3); }
+.ds-accordion--lg .ds-accordion__trigger { padding: calc(var(--spacing) * 5); }
+.ds-accordion--lg .ds-accordion__content { padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-accordion__chevron { transition: none; }
+}

@@ -1,0 +1,287 @@
+/* Navigation — semantic/layout tokens only, except the two primitives the
+   student approved as C09 exceptions in the plan: neutral-02 (the search pill's
+   border, its rules and the account pill's border) and neutral-04 (the Expanded
+   bar's border and its rules). Neither value has a semantic role and a literal
+   would fail G10. Two source values are not representable and are recorded as
+   deviations in the plan, not silently approximated: the half-transparent white
+   roots and cells bind to the opaque --color-surface-raised, and the search
+   pill's hairline drop shadow is omitted. */
+
+.ds-navigation {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-13pt-regular);
+  line-height: normal;
+}
+
+/* Every fetched asset carries overflow="visible": strokes sit on the shape's
+   edge, so half of each hairline falls outside the viewBox. */
+.ds-navigation svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Type= Main Navigation, Figma 2405:2513 (1440×81). Figma places the three
+   clusters absolutely inside a fixed artboard; the approved interpretation is a
+   fluid row that keeps the same left, centre and right grouping at any width. ── */
+
+.ds-navigation--main {
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 6);
+  width: 100%;
+  height: calc(var(--spacing) * 20.25);
+  padding: 0 calc(var(--spacing) * 20);
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.ds-navigation__logo {
+  display: block;
+  flex: none;
+  width: calc(var(--spacing) * 25.5);
+  height: calc(var(--spacing) * 8);
+  object-fit: cover;
+}
+
+/* ── The search pill: Figma 2405:2514 inside Main, and the whole root of
+   Type= Stays Navigation, Figma 2405:2517 (352×48). ── */
+
+.ds-navigation--stays,
+.ds-navigation__pill {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 2)
+    calc(var(--spacing) * 7);
+  border: var(--border-width-thin) solid var(--color-neutral-02);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+}
+
+.ds-navigation__pill { flex: none; }
+
+.ds-navigation__fields {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-navigation__label {
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-navigation__label--muted {
+  font-family: var(--font-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-13pt-regular);
+  color: var(--color-text-secondary);
+}
+
+/* Figma draws the rules as 24×1 lines rotated 90 degrees; a 1px box is the same
+   rendered result, as with the Card divider. */
+.ds-navigation__rule {
+  flex: none;
+  width: var(--border-width-thin);
+  height: calc(var(--spacing) * 6);
+  background: var(--color-neutral-02);
+}
+
+.ds-navigation__search {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}
+
+/* The Expanded bar's button is Figma asset 05887bed at 48. */
+.ds-navigation__search--large {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+
+.ds-navigation__search-disc { fill: var(--color-primary); }
+
+.ds-navigation__search-glyph {
+  fill: none;
+  stroke: var(--color-on-primary);
+}
+
+/* Monochrome glyphs in the text color: the globe and the three-line menu. */
+.ds-navigation__stroke {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* ── The login cluster, Figma 2405:2515 (249×38): host text, globe and account
+   pill, 24 apart — 104 + 24 + 16 + 24 + 81 = 249. ── */
+
+.ds-navigation__login {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+}
+
+.ds-navigation__host {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-navigation__globe {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-navigation__account {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  gap: calc(var(--spacing) * 4.5);
+  width: calc(var(--spacing) * 20.25);
+  height: calc(var(--spacing) * 9.5);
+  padding-left: calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-neutral-02);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+}
+
+.ds-navigation__menu {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 2.375);
+}
+
+.ds-navigation__avatar-slot {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8.5);
+}
+
+/* The disc color is a reconstruction: the base asset failed to fetch, so the
+   student approved a --color-border disc to carry the fetched silhouette. Its
+   overflow replaces Figma's separate mask asset. */
+.ds-navigation__avatar {
+  position: absolute;
+  top: calc(var(--spacing) * 0.5);
+  left: calc(var(--spacing) * 0.5);
+  width: calc(var(--spacing) * 7.5);
+  height: calc(var(--spacing) * 7.5);
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.ds-navigation__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-navigation__avatar svg {
+  position: absolute;
+  top: 21.87%;
+  left: 12.5%;
+  width: 75%;
+  height: 112.5%;
+}
+
+.ds-navigation__figure { fill: var(--color-on-primary); }
+
+.ds-navigation__dot {
+  position: absolute;
+  top: calc(var(--spacing) * -0.25);
+  left: calc(var(--spacing) * 5.75);
+  width: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 2.5);
+}
+
+/* The 12×12 dot is drawn in a 10×10 box, one tenth overhanging on every side. */
+.ds-navigation__dot svg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+}
+
+.ds-navigation__dot-disc {
+  fill: var(--color-primary);
+  stroke: var(--color-on-primary);
+}
+
+/* ── Type= Expanded Stays Navigation, Figma 2405:2528 (743×63): four cells and
+   a larger search button, 1 apart inside 6 of padding. ── */
+
+.ds-navigation--expanded {
+  gap: var(--border-width-thin);
+  padding: 0 calc(var(--spacing) * 1.5);
+  border: var(--border-width-thin) solid var(--color-neutral-04);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+}
+
+.ds-navigation__cell {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--spacing);
+  width: calc(var(--spacing) * 32.25);
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 6);
+  background: var(--color-surface-raised);
+}
+
+/* Figma's four cells are 209, 129, 129 and 209 wide, so the outer two are the
+   wide ones. */
+.ds-navigation__cell--wide { width: calc(var(--spacing) * 52.25); }
+
+.ds-navigation--expanded > .ds-navigation__cell:first-child {
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.ds-navigation__cell-rule {
+  flex: none;
+  width: var(--border-width-thin);
+  height: calc(var(--spacing) * 6.25);
+  background: var(--color-neutral-04);
+}
+
+.ds-navigation__cell-label {
+  font-family: var(--font-type-body-copy-12pt-semibold);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-navigation__cell-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-border-strong);
+  white-space: nowrap;
+}

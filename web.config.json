@@ -1,0 +1,1 @@
+{"schema_version":2,"title":"Airbnb — Boutique vacation stays","locale":"en","pages":[{"name":"Home","path":"/","entry":"my-website/pages/HomePage.tsx","title":"Airbnb — Boutique vacation stays"},{"name":"ListingDetail","path":"/listing","entry":"my-website/pages/ListingDetailPage.tsx","title":"Palm Court Pool Villa · Airbnb"}],"routes":["/","/listing"]}

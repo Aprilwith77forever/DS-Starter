@@ -1,0 +1,94 @@
+/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma Links 238:2309: Subtle is the default type, dark and semibold, and the
+   underline belongs to the small size only. Medium is the base typography. */
+.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Figma Small: 12 semibold and underlined. */
+.ds-link--sm {
+  font-family: var(--font-type-body-copy-12pt-semibold);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold);
+  text-decoration: underline;
+}
+
+.ds-link:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.ds-link:active {
+  color: var(--color-primary-active);
+}
+
+/* Figma Legal Link: blue and always underlined. It stays an in-sentence link, so
+   it inherits the surrounding type instead of imposing the link scale (WCAG 1.4.1). */
+.ds-link--inline {
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: var(--color-info);
+  text-decoration: underline;
+}
+
+/* Figma focus is a real border in the link's own color with 2 of padding and the
+   small radius, so the label shifts when focus appears exactly as the source
+   boxes grow. Small uses a 1.5 border, Medium a 2 border. */
+.ds-link:focus-visible {
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: calc(var(--spacing) * 0.5);
+  border-radius: var(--radius-sm);
+}
+
+.ds-link--sm:focus-visible {
+  border-width: 1.5px;
+}
+
+.ds-link--inline:focus-visible {
+  border-color: var(--color-info);
+}
+
+.ds-link--disabled,
+.ds-link--disabled:hover {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.ds-link__external {
+  flex: none;
+}
+
+/* Figma Keyboard arrow right: 16 by 16 after the label, using the base 4 gap. */
+.ds-link__icon {
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

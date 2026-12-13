@@ -1,0 +1,266 @@
+/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-button--primary {
+  background-color: var(--color-primary);
+  background-image: var(--gradient-primary-buttons-5);
+  color: var(--color-on-primary);
+}
+
+/* Figma Secondary Buttons 238:2188: a flat dark fill, a white label, no border.
+   The background binds to the text role because that is the only semantic token
+   holding this exact value; the plan's color table records the role mismatch. */
+.ds-button--secondary {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+  border-color: transparent;
+}
+
+.ds-button--outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+/* Figma Tertiary Buttons 238:2256: a 1 solid dark outline, transparent fill, dark label. */
+.ds-button--tertiary {
+  background: transparent;
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.ds-button--primary:hover:not(:disabled) { background-image: var(--gradient-primary-buttons-1); }
+.ds-button--primary:active:not(:disabled) { background-image: var(--gradient-primary-buttons-3); }
+
+.ds-button--l { min-height: calc(var(--spacing) * 10); }
+.ds-button--m { min-height: calc(var(--spacing) * 8); }
+.ds-button--s { min-height: calc(var(--spacing) * 7); }
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ── variant="primary", from Figma component set 238:2153 (Primary Buttons).
+   Appended after the shared :disabled and :focus-visible rules above so that
+   equal specificity resolves in favour of the primary variant without editing
+   those shared rules. Fills come only from the kit-converted gradient tokens.
+   Hover, Pressed and Focus are pseudo-classes, never a prop.
+   Two colors have no semantic role and are referenced as primitives by an
+   explicit student-approved exception recorded in docs/plans/components/Button.md:
+   the focus inner border (neutral-04) and the loader's first dot (neutral-02). ── */
+
+.ds-button--fullwidth {
+  width: 100%;
+}
+
+/* Figma Size=Full Width: 520 wide, 14 vertical padding, 16px label at weight 590 */
+.ds-button--primary.ds-button--fullwidth {
+  padding: calc(var(--spacing) * 3.5) 0;
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: normal;
+}
+
+/* Figma Size=Small: content width, 16 vertical and 24 horizontal padding, 13px label */
+.ds-button--primary.ds-button--s:not(.ds-button--fullwidth) {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+  background-image: var(--gradient-primary-buttons-6);
+}
+
+.ds-button--primary.ds-button--s:not(.ds-button--fullwidth):hover:not(:disabled) {
+  background-image: var(--gradient-primary-buttons-2);
+}
+
+.ds-button--primary.ds-button--s:not(.ds-button--fullwidth):active:not(:disabled) {
+  background-image: var(--gradient-primary-buttons-4);
+}
+
+/* Figma State=Focus: a 4 dark backdrop around the whole button, measured from
+   528x55 against the 520x47 default, plus a 2 light border on the button itself. */
+.ds-button--primary:focus-visible {
+  border: var(--border-width-thick) solid var(--color-neutral-04);
+  outline: calc(var(--spacing) * 1) solid var(--color-text);
+  outline-offset: 0;
+}
+
+/* Figma State=Disabled and State=Loading: gradient dropped, neutral fill, label
+   stays white exactly as the source draws it. The resulting contrast is about
+   1.36:1 and is reported, never adjusted automatically. */
+.ds-button--primary:disabled,
+.ds-button--primary[aria-disabled="true"],
+.ds-button--primary.ds-button--loading,
+.ds-button--primary.ds-button--s:disabled,
+.ds-button--primary.ds-button--s.ds-button--loading {
+  background-image: none;
+  background-color: var(--color-border);
+  color: var(--color-on-primary);
+  cursor: not-allowed;
+}
+
+/* Figma imgEllipses: 36x8, three radius-4 circles, the first one lighter. */
+/* Figma 238:2169 wraps that asset in a 19px-tall frame, and the frame is what */
+/* keeps the Loading button the same height as every other state. */
+.ds-button__loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--spacing) * 4.75);
+}
+
+.ds-button__loader svg {
+  display: block;
+  width: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 2);
+}
+
+.ds-button__loader circle {
+  fill: var(--color-on-primary);
+}
+
+.ds-button__loader circle:first-child {
+  fill: var(--color-neutral-02);
+}
+
+/* ── variant="secondary", from Figma component set 238:2188 (Secondary Buttons).
+   Appended after every shared rule so equal specificity resolves here without
+   editing the shared selectors or the primary rules above. Hover and Pressed are
+   byte-identical to Default in the source, so no hover or active rule is written
+   and none is invented. Loading keeps the default dark fill, unlike primary, so
+   it needs no background override either. Metrics are duplicated from the primary
+   block rather than shared, on the student's explicit no-refactor instruction. ── */
+
+.ds-button--secondary.ds-button--fullwidth {
+  padding: calc(var(--spacing) * 3.5) 0;
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: normal;
+}
+
+.ds-button--secondary.ds-button--s:not(.ds-button--fullwidth) {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+}
+
+/* Figma Icon=On: a 4 gap before the 16x16 camera icon, which sits before the label. */
+.ds-button--secondary.ds-button--hasicon {
+  gap: var(--spacing);
+}
+
+.ds-button__icon {
+  flex: 0 0 auto;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* Same focus construction as primary: a 4 dark backdrop around the whole button,
+   measured from 528x55 against 520x47, plus a 2 light border on the button itself. */
+.ds-button--secondary:focus-visible {
+  border: var(--border-width-thick) solid var(--color-neutral-04);
+  outline: calc(var(--spacing) * 1) solid var(--color-text);
+  outline-offset: 0;
+}
+
+/* Figma Disabled is #DDDDDD but Figma Loading keeps the dark fill, and loading also
+   sets the native disabled attribute, so loading is excluded here on purpose. */
+.ds-button--secondary:disabled:not(.ds-button--loading),
+.ds-button--secondary[aria-disabled="true"]:not(.ds-button--loading),
+.ds-button--secondary.ds-button--s:disabled:not(.ds-button--loading) {
+  background: var(--color-border);
+  color: var(--color-on-primary);
+  cursor: not-allowed;
+}
+
+/* ── variant="tertiary", from Figma component set 238:2256 (Tertiary Buttons),
+   scoped to the six variants the plan lists. Hover, Pressed, Focus Small and
+   every Icon=On variant are out of scope: the 5 percent tint has no usable token
+   and the icon asset failed to read. Metrics are duplicated from the primary and
+   secondary blocks rather than shared, on the student's no-refactor instruction. ── */
+
+.ds-button--tertiary.ds-button--fullwidth {
+  padding: calc(var(--spacing) * 3.5) 0;
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: normal;
+}
+
+.ds-button--tertiary.ds-button--s:not(.ds-button--fullwidth) {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+}
+
+/* Figma tertiary focus drops the shared ring on every size. The 2.5 width comes
+   from 238:2294 and applies to Full Width only; variant file 238-2283 shows that
+   Focus Small keeps the 1 border and adds the tint instead. */
+.ds-button--tertiary:focus-visible {
+  outline: none;
+}
+
+.ds-button--tertiary.ds-button--fullwidth:focus-visible {
+  border-width: calc(var(--spacing) * 0.625);
+  border-color: var(--color-text);
+}
+
+/* Student-approved approximation of the 5 percent tint the kit cannot tokenise,
+   because the generator drops the alpha from Shade 02 - 5% and a literal would
+   fail guard error G10. Hover and Focus Small take the neutral-02 step, pressed
+   takes the border step. The exact Figma value is recorded in the plan, section 6. */
+/* Written as two separate rules on purpose: grouped with a :hover selector, this
+   declaration did not reach a focused small button in Chromium even though the
+   element matched, while the same selectors written singly do apply. */
+.ds-button--tertiary:hover:not(:disabled) {
+  background-color: var(--color-neutral-02);
+}
+
+.ds-button--tertiary.ds-button--s:not(.ds-button--fullwidth):focus-visible {
+  background-color: var(--color-neutral-02);
+}
+
+.ds-button--tertiary:active:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+/* Figma Disabled and Loading are identical for this variant: no border, a neutral
+   fill and a white label, so loading needs no exclusion here. */
+.ds-button--tertiary:disabled,
+.ds-button--tertiary[aria-disabled="true"],
+.ds-button--tertiary.ds-button--loading {
+  background: var(--color-border);
+  border-color: transparent;
+  color: var(--color-on-primary);
+  cursor: not-allowed;
+}

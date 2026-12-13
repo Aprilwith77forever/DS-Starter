@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "$comment": "학생 승인 글자 계획의 선택. 원시값은 Figma 원본에서 재검증함. AI 직접 수정 금지.",
+  "typography_hash": "a9f6188ca632bea828c0fcdcebdbde8c36a68e6b808bd5648c0a373d60ea6930",
+  "base_hash": "0bbe81e2de29142dbda4ea833da4fd3e452fc54203abd0f1c05b2b1e36273fac",
+  "plan_hash": "8fb036158724f9a8f71e8f0d9cb65e4c4701298177f664af422d43b1f155d70d",
+  "revision": 11,
+  "source_url": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=245-3517",
+  "selections": [
+    {
+      "token": "--font-sans",
+      "style": "Body Copy/14pt Regular",
+      "field": "family",
+      "raw": "Inter",
+      "confirmation": "-",
+      "reason": "Revision 7. All 16 re-imported styles declare family Inter, so the style named here cannot change the resulting value; Body Copy/14pt Regular is cited because two rows below already use it as the body workhorse. The family now has both a Figma source and a real file in my-assets/typo, which is exactly what the revision 1 decision lacked. Direct value, so the confirmation column is -. The fallback tail is fixed by the kit and is recorded above, not chosen here."
+    },
+    {
+      "token": "--text-body-1",
+      "style": "Body Copy/16pt Regular",
+      "field": "size",
+      "raw": "16",
+      "confirmation": "-",
+      "reason": "Value is unchanged at 16px; this swaps a synthesized 0.30 default for the declared Figma source. Layer 245:3504 or 3505 or 3506 renders 19px tall at this size, consistent with the other 16pt layers."
+    },
+    {
+      "token": "--text-body-2",
+      "style": "Body Copy/14pt Regular",
+      "field": "size",
+      "raw": "14",
+      "confirmation": "-",
+      "reason": "Value is unchanged at 14px; this swaps a synthesized 0.30 default for the declared Figma source. This is the size the approved ListingCard part already binds through --text-type-body-copy-14pt-regular."
+    },
+    {
+      "token": "--text-title",
+      "style": "Header/22pt Semibold",
+      "field": "size",
+      "raw": "22",
+      "confirmation": "-",
+      "reason": "Real change, 20px to 22px. The student's scale is 10, 12, 13, 14, 16, 18, 22 and contains no 20px, so the synthesized 20px matched nothing. 22px is the largest size and the only one in the Header family, which is what a title role should carry. Layers 245:3510 and 245:3511 both render 26px tall at this size."
+    },
+    {
+      "token": "--font-weight-regular",
+      "style": "Body Copy/14pt Regular",
+      "field": "weight",
+      "raw": "400",
+      "confirmation": "-",
+      "reason": "Value is unchanged at 400; this swaps a synthesized 0.30 default for the declared Figma source. Every Regular style in the scale declares 400, so any of them is evidence; the 14pt Regular is named because it is the body workhorse."
+    },
+    {
+      "token": "--font-weight-medium",
+      "style": "Body Copy/18pt Medium",
+      "field": "weight",
+      "raw": "500",
+      "confirmation": "-",
+      "reason": "Revision 7 moves this row from 510 to 500. Revisions 1 to 6 bound 510 because that is what the style declared on SF Pro's Medium axis; the re-declared Inter style declares 500, and the validator accepts only the value the cited style really carries, so 510 is no longer bindable from this source. The student chose to accept the new value rather than edit the Figma styles back. Font-migration deviation, recorded below. Note that `my-assets/typo/Inter-Variable.ttf` is registered as a variable face spanning 100 to 900, so 510 would have rendered; the binding constraint is the source declaration, not the font file."
+    },
+    {
+      "token": "--font-weight-bold",
+      "style": "Header/22pt Semibold",
+      "field": "weight",
+      "raw": "600",
+      "confirmation": "-",
+      "reason": "Revision 7 moves this row from 590 to 600 for the same reason: 590 was SF Pro's Semibold axis value and the re-declared Inter style declares 600. Header/22pt Semibold is still cited as the heaviest weight at the largest size, and bold is still identical to Semibold, which the student accepted in revision 1. The starter default was 700, revisions 1 to 6 applied 590, and this revision applies 600. Font-migration deviation, recorded below."
+    },
+    {
+      "token": "--leading-normal",
+      "style": "Body Copy/18pt Regular",
+      "field": "lineHeight",
+      "raw": "24",
+      "confirmation": "px",
+      "reason": "Real change, 1.5 to 1.3333. This is the only line-height in the whole scale whose unit can be resolved: the style declares 24 against an 18px size, and its own text layers 245:3507 and 245:3508 measure exactly 24px tall, which confirms pixels. 24 divided by 18 is 1.3333."
+    }
+  ]
+}

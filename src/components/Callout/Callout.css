@@ -1,0 +1,131 @@
+/* Callout — semantic/layout 토큰만 참조한다. The only primitive references are the
+   two accent colors of the brand mark, under the C09 exception the student approved
+   for this palette in the Button and Accordion plans. */
+
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-16pt-regular);
+  line-height: normal;
+}
+
+.ds-callout--highlight {
+  gap: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 87.25);
+}
+
+.ds-callout--cancelation {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  width: calc(var(--spacing) * 90.25);
+}
+
+.ds-callout__text {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+}
+
+.ds-callout__lead {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+/* Figma centres the 30.8792 by 30.3859 artwork inside a 32 by 32 frame; the svg
+   carries its own width and height attributes so no CSS px literal is needed. */
+.ds-callout__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}
+
+.ds-callout__icon-fill {
+  fill: var(--color-accent-01);
+}
+
+.ds-callout__icon-stroke {
+  fill: none;
+  stroke: var(--color-accent-02);
+}
+
+.ds-callout__heading {
+  margin: 0;
+  font-family: var(--font-type-body-copy-18pt-semibold);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-18pt-semibold);
+}
+
+.ds-callout__row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+}
+
+.ds-callout__photo {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 27);
+  height: calc(var(--spacing) * 18);
+  border-radius: var(--radius-lg);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.ds-callout__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-callout__facts {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  min-width: 0;
+}
+
+.ds-callout__status {
+  margin: 0;
+  font-family: var(--font-type-body-copy-12pt-semibold);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold);
+  color: var(--color-danger);
+}
+
+.ds-callout__lines {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-callout__name {
+  margin: 0;
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+.ds-callout__code {
+  margin: 0;
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+}
