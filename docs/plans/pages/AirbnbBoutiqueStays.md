@@ -1,10 +1,10 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 3
-status: approved
+revision: 4
+status: review-required
 source_kind: spec
-source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (frame 2520:1263); my-website/figma/ListingDetail.png (frame 2520:1264)
+source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
 facts_complete: true
 open_questions: 0
 ---
