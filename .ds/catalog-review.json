@@ -1141,8 +1141,8 @@
           ]
         }
       ],
-      "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink; appearance:true, keyboard:true; ",
-      "reviewedAt": "2026-12-14T18:24:10.633Z",
+      "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink, DefaultCardScaled; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-14T23:28:12.195Z",
       "note": "",
       "checklist": [
         {
@@ -1215,12 +1215,19 @@
           "props": {
             "type": "default"
           }
+        },
+        {
+          "story": "DefaultCardScaled",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "default"
+          }
         }
       ],
       "behavior": {
         "decision": "approved",
-        "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
-        "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+        "codeHash": "526e44d730696f6d94f65bdbda60f4231e34fc328ad48437a7f31f84f6354725",
+        "cssHash": "f2bdaa9a89b5b1cbd2278a0a9fc94e70ed4eff80881e4ce94164dcd76a40d67e",
         "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
       },
       "visual": {
@@ -3700,6 +3707,692 @@
           "decision": "approved",
           "codeHash": "f3d98360720d51975f15db3c55d2aaccf1df4a6198043800022be1abe7e4febf",
           "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T18:24:10.633Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
+          "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink; appearance:true, keyboard:true; yes",
+        "reviewedAt": "2026-12-14T18:38:31.074Z",
+        "note": "yes",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
+          "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink, DefaultCardScaled; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T23:04:01.366Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardScaled",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "526e44d730696f6d94f65bdbda60f4231e34fc328ad48437a7f31f84f6354725",
+          "cssHash": "31ca03602bc8552b062e65fe45c761777ca3fde7900795ffca9920b3dae62be4",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink, DefaultCardScaled; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T23:10:59.691Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardScaled",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "526e44d730696f6d94f65bdbda60f4231e34fc328ad48437a7f31f84f6354725",
+          "cssHash": "31ca03602bc8552b062e65fe45c761777ca3fde7900795ffca9920b3dae62be4",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink, DefaultCardScaled; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T23:26:33.056Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "DefaultCardScaled",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "526e44d730696f6d94f65bdbda60f4231e34fc328ad48437a7f31f84f6354725",
+          "cssHash": "f2bdaa9a89b5b1cbd2278a0a9fc94e70ed4eff80881e4ce94164dcd76a40d67e",
           "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
         },
         "visual": {

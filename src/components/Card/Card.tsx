@@ -38,6 +38,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
    */
   href?: string;
   /**
+   * Renders the Default Card at this pixel width, scaling everything inside it
+   * by the same ratio — media, type, heart, rating, paddings and gaps.
+   * `type="default"` only. Without it the card is the Figma-exact 303 wide.
+   */
+  width?: number;
+  /**
    * Makes the heart a real button that toggles its own filled look and reports
    * each click. `type="default"` only, the one variant Figma draws a heart in.
    * The saved flag starts unsaved on every mount, so a reload clears it, and it
@@ -95,6 +101,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     imageSrc,
     imageAlt = "",
     href,
+    width,
     onHeartToggle,
     heartLabel = "Save this stay",
     priceOriginal,
@@ -293,6 +300,19 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   }
 
   if (type === "default") {
+    /* The Default Card's own width, which is `.ds-card--default`'s
+       calc(var(--spacing) * 75.75) with --spacing at 4px. `width` is a ratio
+       against it, so if that CSS value ever moves this must move with it —
+       DefaultCardScaled fails if the two disagree. */
+    const DEFAULT_WIDTH = 303;
+
+    /* `zoom` scales the used size and the layout box together, so the card's
+       grid track, its gutters and the row height all follow the ratio. With no
+       width asked for there is no style attribute at all, which keeps the
+       unscaled DOM byte-identical to the reviewed one. */
+    const scaledStyle =
+      width === undefined ? undefined : { zoom: width / DEFAULT_WIDTH };
+
     const heartClasses = ["ds-card__heart", heartSaved && "ds-card__heart--saved"]
       .filter(Boolean)
       .join(" ");
@@ -401,12 +421,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
         href={href}
         className={`${classes} ds-card--link`}
         data-testid="ds-card"
+        style={scaledStyle}
         {...(rest as HTMLAttributes<HTMLElement>)}
       >
         {body}
       </a>
     ) : (
-      <div ref={ref} className={classes} data-testid="ds-card" {...rest}>
+      <div ref={ref} className={classes} data-testid="ds-card" style={scaledStyle} {...rest}>
         {body}
       </div>
     );

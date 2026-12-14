@@ -38,7 +38,7 @@
 }
 .page-Home__stay-list {
   display: grid;
-  grid-template-columns: repeat(4, calc(var(--spacing) * 75.75));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: calc(var(--spacing) * 6);
   row-gap: calc(var(--spacing) * 6);
   justify-content: center;

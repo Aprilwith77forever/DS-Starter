@@ -94,6 +94,18 @@ export const DefaultCard: Story = {
     await expect(card.querySelector(".ds-card__heart path")).not.toBeNull();
     await expect(card.querySelector(".ds-card__star svg path")).not.toBeNull();
     await expect(card.querySelectorAll(".ds-card__dots circle")).toHaveLength(5);
+    /* Revision 12, a deliberate deviation from Figma: this star fills with the
+       primary color, while the rating number beside it keeps the text color and
+       the path stays the verbatim source geometry. */
+    const starPath = card.querySelector(".ds-card__star svg path");
+    const ratingRow = card.querySelector(".ds-card__rating");
+    await expect(
+      canvasElement.ownerDocument.defaultView?.getComputedStyle(starPath as Element).fill,
+    ).toBe("rgb(255, 56, 92)");
+    await expect(
+      canvasElement.ownerDocument.defaultView?.getComputedStyle(ratingRow as Element).color,
+    ).toBe("rgb(34, 34, 34)");
+    await expect(starPath?.getAttribute("d")?.startsWith("M6.54356 0.286448C6.72397")).toBe(true);
     /* Presentational: nothing inside the card is focusable. */
     await expect(
       card.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])'),
@@ -228,6 +240,12 @@ export const ReservationCard: Story = {
     /* All five Reservation assets are drawn; the heart and photo dots are not. */
     await expect(card.querySelector(".ds-card__strike line")).not.toBeNull();
     await expect(card.querySelector(".ds-card__star svg path")).not.toBeNull();
+    /* Revision 12's primary star is scoped to the Default Card, so this star
+       keeps the text color the source declares. */
+    const reservationStar = card.querySelector(".ds-card__star svg path");
+    await expect(reservationStar ? view?.getComputedStyle(reservationStar).fill : "").toBe(
+      "rgb(34, 34, 34)",
+    );
     await expect(card.querySelector(".ds-card__dot circle")).not.toBeNull();
     await expect(card.querySelectorAll(".ds-card__guests-outline path")).toHaveLength(2);
     await expect(card.querySelector(".ds-card__divider line")).not.toBeNull();
@@ -651,5 +669,99 @@ export const DefaultCardLink: Story = {
     await expect(linked).toHaveFocus();
     await expect(view?.getComputedStyle(linked).outlineStyle).toBe("solid");
     await expect(view?.getComputedStyle(linked).outlineColor).toBe("rgb(255, 56, 92)");
+  },
+};
+
+/**
+ * Figma 238:2494 at a requested width. The first card is the unscaled part, the
+ * second asks for 262 — the width that makes four cards plus three 24 gutters
+ * equal a 1120 band — and the third is the same scaled card as a link, so
+ * revision 9's equality still holds once the card is scaled. Every size is read
+ * from the rendered cards and compared as one ratio, so nothing is restated from
+ * the plan and a drift in either the CSS width or the TSX base fails here.
+ */
+export const DefaultCardScaled: Story = {
+  args: { ...HEART_CARD_ARGS, width: 262 },
+  parameters: HEART_PARAMETERS,
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+      <Card {...HEART_CARD_ARGS} />
+      <Card {...args} />
+      <Card {...args} href="/listing" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const view = canvasElement.ownerDocument.defaultView;
+    const cards = canvas.getAllByTestId("ds-card");
+    await expect(cards).toHaveLength(3);
+    const reference = cards[0] as HTMLElement;
+    const scaled = cards[1] as HTMLElement;
+    const scaledLink = cards[2] as HTMLElement;
+
+    /* Unscaled means untouched: no style attribute at all, and the reviewed box. */
+    await expect(reference.getAttribute("style")).toBeNull();
+    await expect(scaled.tagName).toBe("DIV");
+    await expect(scaledLink.tagName).toBe("A");
+    const referenceBox = reference.getBoundingClientRect();
+    const scaledBox = scaled.getBoundingClientRect();
+    const linkedBox = scaledLink.getBoundingClientRect();
+    await expect(nearPx(String(referenceBox.width), 303)).toBe(true);
+    await expect(nearPx(String(referenceBox.height), 387)).toBe(true);
+    await expect(nearPx(String(scaledBox.width), 262)).toBe(true);
+    await expect(nearPx(String(linkedBox.width), 262)).toBe(true);
+    await expect(nearPx(String(linkedBox.height), scaledBox.height)).toBe(true);
+
+    /* One ratio everywhere: the card, its media, its body, the heart and the
+       heart's inset from the media's top right corner. */
+    const ratio = scaledBox.width / referenceBox.width;
+    await expect(Math.abs(ratio - 262 / 303) < 0.01).toBe(true);
+    const measures = (root: HTMLElement) => {
+      const rootBox = root.getBoundingClientRect();
+      const media = root.querySelector(".ds-card__media")?.getBoundingClientRect();
+      const heart = root.querySelector(".ds-card__heart")?.getBoundingClientRect();
+      const body = root.querySelector(".ds-card__body")?.getBoundingClientRect();
+      return {
+        height: rootBox.height,
+        mediaWidth: media?.width ?? 0,
+        mediaHeight: media?.height ?? 0,
+        bodyHeight: body?.height ?? 0,
+        heartWidth: heart?.width ?? 0,
+        heartTop: (heart?.top ?? 0) - (media?.top ?? 0),
+        heartRight: (media?.right ?? 0) - (heart?.right ?? 0),
+      };
+    };
+    const before = measures(reference);
+    const after = measures(scaled);
+    /* Geometry with no text in it follows the ratio to within half a pixel. The
+       two text-driven heights may sit a pixel or so above it, because a line box
+       rounds to device pixels once zoom has scaled the font size, so they get a
+       tolerance that still fails loudly if anything stops scaling. */
+    const GEOMETRIC = ["mediaWidth", "mediaHeight", "heartWidth", "heartTop", "heartRight"] as const;
+    const TEXT_DRIVEN = ["height", "bodyHeight"] as const;
+    for (const key of GEOMETRIC) {
+      const expected = before[key] * ratio;
+      await expect(Math.abs(after[key] - expected) <= 0.5).toBe(true);
+    }
+    for (const key of TEXT_DRIVEN) {
+      const expected = before[key] * ratio;
+      await expect(Math.abs(after[key] - expected) <= Math.max(2, expected * 0.02)).toBe(true);
+    }
+
+    /* Only size changes: both icon paths, the colors and the copy are the same. */
+    const pathIn = (root: HTMLElement) => root.querySelector(".ds-card__heart path");
+    await expect(pathIn(scaled)?.getAttribute("d")).toBe(pathIn(reference)?.getAttribute("d"));
+    await expect(view?.getComputedStyle(pathIn(scaled) as Element).fill).toBe(
+      view?.getComputedStyle(pathIn(reference) as Element).fill,
+    );
+    await expect(view?.getComputedStyle(pathIn(scaled) as Element).stroke).toBe("rgb(255, 255, 255)");
+    const titleIn = (root: HTMLElement) => root.querySelector(".ds-card__title") as Element;
+    await expect(view?.getComputedStyle(titleIn(scaled)).color).toBe(
+      view?.getComputedStyle(titleIn(reference)).color,
+    );
+    await expect(scaled.querySelectorAll(".ds-card__dots circle")).toHaveLength(5);
+    await expect(scaled).toHaveTextContent("Groveland, California");
+    await expect(scaled).toHaveTextContent("$289 night");
+    await expect(scaled).toHaveTextContent("4.91");
   },
 };

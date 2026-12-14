@@ -1,7 +1,7 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 8
+revision: 11
 status: approved
 source_kind: spec
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
@@ -21,6 +21,12 @@ Revision 7 wires the interactions that Navigation revisions 3, Card revisions 5 
 
 Revision 8 removes the eleven `heartSaved` bindings the paragraph above describes, and changes nothing else. Card revision 10 removed that prop from the part and gave the heart its own internal flag, because `scripts/lib/page-flow.mjs` treats every finite-valued prop of a student-reviewed part as review scope a page may not bind, and `scripts/lib/catalog.mjs` gives every boolean prop finite options — so revision 7's bindings could never pass `pnpm ai:check-page`. Home's cards 2 to 12 now bind only `onHeartToggle`, which reports each click while the part flips its own heart, so the documented behavior is unchanged and a reload still starts unsaved. Card's `codeHash` moves to revision 10's value while its `cssHash` stays the same, because revision 10 touched no CSS. Every other line of revision 7 is byte-identical, including the eleven `onHeartToggle` purposes, which still read accurately: a click does save or unsave that stay.
 
+Revision 9 fixes two rendered defects the student confirmed on 2026-12-15, both measured in Chromium at 1440x1024 against the running site before anything was changed. First, Home's row of four stay cards spanned x 78 to 1362 — a 1284 row against the header's and the hero band's 1120 — because four fixed 303 columns with 24 gutters cannot fit a 1120 band, and the 1280 in the report was the root's border-box, which already contains its own 80 of `padding-inline`. The student chose to shrink the cards rather than widen the band, so all twelve Home cards now pass Card revision 11's additive `width: 262` and the stay-list columns become `repeat(4, minmax(0, 1fr))`, exactly 262 each inside the unchanged 1120 band. The header, the hero band and every other section keep their measured 1120, and no root length changes. Second, /listing's review dimension tags were being stretched by their own grid: with the default `align-items` and `justify-items` a tag filled its 548 column, and in `review-pair-3`, which holds only a tag and a review, row-major placement put them side by side so the tag measured 548 by 113 beside the review instead of sitting above it. All three pair sections now set `justify-items: start` and `align-items: start`, so every tag is a compact 20-high bar at the start of its cell, and `review-pair-3` becomes a single column so its tag sits above Tom's review as the other two pairs already do. The reviews are untouched by that: `.ds-review--review` carries its own fixed `width: calc(var(--spacing) * 133.75)`, measured at 535, and a definite width ignores the alignment change. `grid-auto-flow` is deliberately left alone, because the dimension filters hide reviews and a column-major flow would reflow tags against the wrong reviews. No part CSS is overridden, no `.ds-*` size is restyled, and every length stays a Layout token.
+
+Revision 10 refreshes one catalog hash and nothing else. Card revision 12 appended a single scoped declaration — `.ds-card--default .ds-card__star { color: var(--color-primary); }`, a deliberate deviation from Figma's #222222 that Card's own §6 and §20 record as an instructed deviation rather than a match — so Card's `cssHash` moves to 31ca0360 while its `codeHash` stays at 526e44d7, because that revision changed no TypeScript. No section, item, prop, binding, layout declaration or sentence of copy changes here, so both page files keep exactly the markup and CSS revision 9 generated and only their digest line moves. The visible effect on these pages is that the star in each of Home's twelve stay cards renders #FF385C instead of #222222; the two escape-offer cards on Home and the reservation card on /listing keep the source's #222222 star, because the rule is scoped to `type="default"`.
+
+Revision 11 refreshes one catalog hash again, and the reason is a mistake rather than a design change. `pnpm ds:guard` reported one error, G10, at `src/components/Card/Card.css:463`: the comment revision 12 had appended to Card's CSS quoted the source's star colour as a literal, and G10 scans component CSS for hard-coded colours without skipping comments. The comment was reworded — no selector, declaration or value changed, and Card renders identically, which `pnpm ai:check Card` and `pnpm ai:verify Card` (10 stories, 10 play functions) confirmed again, with `pnpm ds:guard` returning to 0 errors and its 17 pre-existing warnings. The file's bytes moved, so Card's `cssHash` moved from 31ca0360 to f2bdaa9a while `codeHash` stays at 526e44d7. That also invalidates the Card review recorded minutes earlier, so one more `pnpm ds:review Card` is needed before the page checks can pass, though nothing about what that review covers has changed. No section, item, prop, binding, layout declaration or sentence of copy changes here, so both page files keep exactly the markup and CSS revision 9 generated and only their digest line moves.
+
 ```page-spec
 {
   "title": "Airbnb — Boutique vacation stays",
@@ -33,8 +39,8 @@ Revision 8 removes the eleven `heartSaved` bindings the paragraph above describe
       "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Card": {
-      "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
-      "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+      "codeHash": "526e44d730696f6d94f65bdbda60f4231e34fc328ad48437a7f31f84f6354725",
+      "cssHash": "f2bdaa9a89b5b1cbd2278a0a9fc94e70ed4eff80881e4ce94164dcd76a40d67e",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
       "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
@@ -170,84 +176,84 @@ Revision 8 removes the eleven `heartSaved` bindings the paragraph above describe
             {
               "id": "stay-card-1",
               "component": "Card",
-              "props": { "type": "default", "href": "/listing", "title": "Palm Court Pool Villa", "metaLines": ["Ubud, Bali", "Dec 18–20"], "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "imageAlt": "Palm Court Pool Villa, Ubud, Bali" },
+              "props": { "type": "default", "href": "/listing", "width": 262, "title": "Palm Court Pool Villa", "metaLines": ["Ubud, Bali", "Dec 18–20"], "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "imageAlt": "Palm Court Pool Villa, Ubud, Bali" },
               "bindings": { "imageSrc": { "name": "stayImage1", "purpose": "Picture of stay 1, detail-house-front.png" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-2",
               "component": "Card",
-              "props": { "type": "default", "title": "Maple Garden Machiya", "metaLines": ["Arashiyama, Kyoto", "Dec 5–7"], "price": "$1,500 HKD", "priceUnit": "night", "rating": "4.88", "imageAlt": "Maple Garden Machiya, Arashiyama, Kyoto" },
+              "props": { "type": "default", "width": 262, "title": "Maple Garden Machiya", "metaLines": ["Arashiyama, Kyoto", "Dec 5–7"], "price": "$1,500 HKD", "priceUnit": "night", "rating": "4.88", "imageAlt": "Maple Garden Machiya, Arashiyama, Kyoto" },
               "bindings": { "imageSrc": { "name": "stayImage2", "purpose": "Picture of stay 2, house-front.jpg" }, "onHeartToggle": { "name": "toggleHeart2", "purpose": "Saves stay 2 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-3",
               "component": "Card",
-              "props": { "type": "default", "title": "Cliffside White Villa", "metaLines": ["Oia, Santorini", "Nov 21–23"], "price": "$2,100 HKD", "priceUnit": "night", "rating": "4.91", "imageAlt": "Cliffside White Villa, Oia, Santorini" },
+              "props": { "type": "default", "width": 262, "title": "Cliffside White Villa", "metaLines": ["Oia, Santorini", "Nov 21–23"], "price": "$2,100 HKD", "priceUnit": "night", "rating": "4.91", "imageAlt": "Cliffside White Villa, Oia, Santorini" },
               "bindings": { "imageSrc": { "name": "stayImage3", "purpose": "Picture of stay 3, interior-lounge.jpg" }, "onHeartToggle": { "name": "toggleHeart3", "purpose": "Saves stay 3 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-4",
               "component": "Card",
-              "props": { "type": "default", "title": "Rainforest Canopy Cabin", "metaLines": ["Chiang Mai", "Dec 12–14"], "price": "$1,200 HKD", "priceUnit": "night", "rating": "4.79", "imageAlt": "Rainforest Canopy Cabin, Chiang Mai" },
+              "props": { "type": "default", "width": 262, "title": "Rainforest Canopy Cabin", "metaLines": ["Chiang Mai", "Dec 12–14"], "price": "$1,200 HKD", "priceUnit": "night", "rating": "4.79", "imageAlt": "Rainforest Canopy Cabin, Chiang Mai" },
               "bindings": { "imageSrc": { "name": "stayImage4", "purpose": "Picture of stay 4, modern-house.jpg" }, "onHeartToggle": { "name": "toggleHeart4", "purpose": "Saves stay 4 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-5",
               "component": "Card",
-              "props": { "type": "default", "title": "Oceanfront Stilt House", "metaLines": ["Phuket", "Nov 18–20"], "price": "$3,300 HKD", "priceUnit": "night", "rating": "4.94", "imageAlt": "Oceanfront Stilt House, Phuket" },
+              "props": { "type": "default", "width": 262, "title": "Oceanfront Stilt House", "metaLines": ["Phuket", "Nov 18–20"], "price": "$3,300 HKD", "priceUnit": "night", "rating": "4.94", "imageAlt": "Oceanfront Stilt House, Phuket" },
               "bindings": { "imageSrc": { "name": "stayImage5", "purpose": "Picture of stay 5, living-falt.jpg" }, "onHeartToggle": { "name": "toggleHeart5", "purpose": "Saves stay 5 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-6",
               "component": "Card",
-              "props": { "type": "default", "title": "Sunlit Garden Suite", "metaLines": ["Canggu, Bali", "Dec 1–3"], "price": "$1,700 HKD", "priceUnit": "night", "rating": "4.82", "imageAlt": "Sunlit Garden Suite, Canggu, Bali" },
+              "props": { "type": "default", "width": 262, "title": "Sunlit Garden Suite", "metaLines": ["Canggu, Bali", "Dec 1–3"], "price": "$1,700 HKD", "priceUnit": "night", "rating": "4.82", "imageAlt": "Sunlit Garden Suite, Canggu, Bali" },
               "bindings": { "imageSrc": { "name": "stayImage6", "purpose": "Picture of stay 6, interior-room.jpg" }, "onHeartToggle": { "name": "toggleHeart6", "purpose": "Saves stay 6 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-7",
               "component": "Card",
-              "props": { "type": "default", "title": "Marble Lagoon Villa", "metaLines": ["Maldives", "Dec 8–10"], "price": "$4,500 HKD", "priceUnit": "night", "rating": "4.99", "imageAlt": "Marble Lagoon Villa, Maldives" },
+              "props": { "type": "default", "width": 262, "title": "Marble Lagoon Villa", "metaLines": ["Maldives", "Dec 8–10"], "price": "$4,500 HKD", "priceUnit": "night", "rating": "4.99", "imageAlt": "Marble Lagoon Villa, Maldives" },
               "bindings": { "imageSrc": { "name": "stayImage7", "purpose": "Picture of stay 7, interior-falt.jpg" }, "onHeartToggle": { "name": "toggleHeart7", "purpose": "Saves stay 7 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-8",
               "component": "Card",
-              "props": { "type": "default", "title": "Quiet Bamboo Studio", "metaLines": ["Sidemen, Bali", "Nov 25–27"], "price": "$980 HKD", "priceUnit": "night", "rating": "4.87", "imageAlt": "Quiet Bamboo Studio, Sidemen, Bali" },
+              "props": { "type": "default", "width": 262, "title": "Quiet Bamboo Studio", "metaLines": ["Sidemen, Bali", "Nov 25–27"], "price": "$980 HKD", "priceUnit": "night", "rating": "4.87", "imageAlt": "Quiet Bamboo Studio, Sidemen, Bali" },
               "bindings": { "imageSrc": { "name": "stayImage8", "purpose": "Picture of stay 8, bedroom.jpg" }, "onHeartToggle": { "name": "toggleHeart8", "purpose": "Saves stay 8 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-9",
               "component": "Card",
-              "props": { "type": "default", "title": "Coral Bay Bungalow", "metaLines": ["Nusa Penida, Bali", "Dec 15–17"], "price": "$1,350 HKD", "priceUnit": "night", "rating": "4.83", "imageAlt": "Coral Bay Bungalow, Nusa Penida, Bali" },
+              "props": { "type": "default", "width": 262, "title": "Coral Bay Bungalow", "metaLines": ["Nusa Penida, Bali", "Dec 15–17"], "price": "$1,350 HKD", "priceUnit": "night", "rating": "4.83", "imageAlt": "Coral Bay Bungalow, Nusa Penida, Bali" },
               "bindings": { "imageSrc": { "name": "stayImage9", "purpose": "Picture of stay 9, house-exterior.jpg" }, "onHeartToggle": { "name": "toggleHeart9", "purpose": "Saves stay 9 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-10",
               "component": "Card",
-              "props": { "type": "default", "title": "Vineyard Stone House", "metaLines": ["Tuscany, Italy", "Jan 4–6"], "price": "$2,400 HKD", "priceUnit": "night", "rating": "4.90", "imageAlt": "Vineyard Stone House, Tuscany, Italy" },
+              "props": { "type": "default", "width": 262, "title": "Vineyard Stone House", "metaLines": ["Tuscany, Italy", "Jan 4–6"], "price": "$2,400 HKD", "priceUnit": "night", "rating": "4.90", "imageAlt": "Vineyard Stone House, Tuscany, Italy" },
               "bindings": { "imageSrc": { "name": "stayImage10", "purpose": "Picture of stay 10, house-yard.jpg" }, "onHeartToggle": { "name": "toggleHeart10", "purpose": "Saves stay 10 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-11",
               "component": "Card",
-              "props": { "type": "default", "title": "Alpine Lake Chalet", "metaLines": ["Interlaken, Switzerland", "Jan 11–13"], "price": "$2,800 HKD", "priceUnit": "night", "rating": "4.93", "imageAlt": "Alpine Lake Chalet, Interlaken, Switzerland" },
+              "props": { "type": "default", "width": 262, "title": "Alpine Lake Chalet", "metaLines": ["Interlaken, Switzerland", "Jan 11–13"], "price": "$2,800 HKD", "priceUnit": "night", "rating": "4.93", "imageAlt": "Alpine Lake Chalet, Interlaken, Switzerland" },
               "bindings": { "imageSrc": { "name": "stayImage11", "purpose": "Picture of stay 11, interior-sofa.jpg" }, "onHeartToggle": { "name": "toggleHeart11", "purpose": "Saves stay 11 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-12",
               "component": "Card",
-              "props": { "type": "default", "title": "Desert Dome Retreat", "metaLines": ["Jaisalmer, India", "Jan 18–20"], "price": "$860 HKD", "priceUnit": "night", "rating": "4.77", "imageAlt": "Desert Dome Retreat, Jaisalmer, India" },
+              "props": { "type": "default", "width": 262, "title": "Desert Dome Retreat", "metaLines": ["Jaisalmer, India", "Jan 18–20"], "price": "$860 HKD", "priceUnit": "night", "rating": "4.77", "imageAlt": "Desert Dome Retreat, Jaisalmer, India" },
               "bindings": { "imageSrc": { "name": "stayImage12", "purpose": "Picture of stay 12, house-large.jpg" }, "onHeartToggle": { "name": "toggleHeart12", "purpose": "Saves stay 12 or unsaves it again" } },
               "states": ["default"]
             }
@@ -379,7 +385,7 @@ Revision 8 removes the eleven `heartSaved` bindings the paragraph above describe
         "hero-background": { "position": "absolute", "top": "0", "left": "0", "width": "100%", "height": "auto" },
         "hero-copy": { "grid-row": "3", "grid-column": "1" },
         "hero-search": { "display": "flex", "justify-content": "center", "align-items": "center", "position": "relative", "grid-row": "2", "grid-column": "1" },
-        "stay-list": { "display": "grid", "grid-template-columns": "repeat(4, calc(var(--spacing) * 75.75))", "column-gap": "calc(var(--spacing) * 6)", "row-gap": "calc(var(--spacing) * 6)", "justify-content": "center", "grid-row": "4", "grid-column": "1" },
+        "stay-list": { "display": "grid", "grid-template-columns": "repeat(4, minmax(0, 1fr))", "column-gap": "calc(var(--spacing) * 6)", "row-gap": "calc(var(--spacing) * 6)", "justify-content": "center", "grid-row": "4", "grid-column": "1" },
         "escape-toggle": { "display": "flex", "justify-content": "center", "grid-row": "5", "grid-column": "1" },
         "escape-offers": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "center", "grid-row": "6", "grid-column": "1" },
         "favourites-heading": { "grid-row": "7", "grid-column": "1" },
@@ -839,9 +845,9 @@ Revision 8 removes the eleven `heartSaved` bindings the paragraph above describe
         "reviews-heading": { "grid-row": "7", "grid-column": "1 / -1" },
         "reviews-scale": { "grid-row": "8", "grid-column": "1" },
         "reviews-filters": { "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "gap": "calc(var(--spacing) * 2)", "align-content": "flex-start", "align-self": "start", "grid-row": "8", "grid-column": "2" },
-        "review-pair-1": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "9", "grid-column": "1 / -1" },
-        "review-pair-2": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "10", "grid-column": "1 / -1" },
-        "review-pair-3": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "11", "grid-column": "1 / -1" },
+        "review-pair-1": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "9", "grid-column": "1 / -1" },
+        "review-pair-2": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "10", "grid-column": "1 / -1" },
+        "review-pair-3": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "11", "grid-column": "1 / -1" },
         "reviews-more": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "justify-items": "start", "grid-row": "12", "grid-column": "1 / -1" },
         "things-to-know": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "grid-row": "13", "grid-column": "1 / -1" },
         "footer-breadcrumb": { "display": "flex", "gap": "calc(var(--spacing) * 2)", "align-items": "center", "grid-row": "14", "grid-column": "1 / -1" },
@@ -899,3 +905,12 @@ Revision 8 removes the eleven `heartSaved` bindings the paragraph above describe
 | Q-28 | The accessible names of the new controls. Navigation and Card each default their own label props (avatarLabel Account, menuLabel Menu, heartLabel Save this stay), and the Reserve block is named by its visible Reserve text. Choices: keep the parts' defaults and bind nothing / bind a label per page. Impact: what a screen reader announces; no visual effect. | Keep the parts' defaults, so no label prop is bound anywhere on either page (AI interpretation, surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
 | Q-29 | The reviews this plan depends on. Card is stale, so its page use is blocked until the student reviews revisions 5 to 9, and Navigation's scope covers type main only, so Home's type expanded hero bar is outside what the review covered. Choices: the student runs pnpm ds:review Card and pnpm ds:review Navigation including an expanded example, then the pages are wired / the hero bar stays presentational and Home loses FR-007 to FR-009 again. Impact: whether ai:check-page can pass at all. | The student runs both reviews; this plan is written for the scope they were asked to record, and until both records exist ai:check-page reports BLOCKED_CATALOG (recorded, and reported to the student as a blocker rather than worked around) | answered |
 | Q-30 | Revision 8 — the eleven `heartSaved` bindings. Card revision 10 removed the prop after both page checks blocked on it: `scripts/lib/catalog.mjs:328` gives every boolean prop finite options, `scripts/lib/review-stories.mjs:73` records finite props as review scope, and `scripts/lib/page-flow.mjs:35` rejects a scoped prop passed as a binding, so no page could ever drive `heartSaved`. Choices: A drop the eleven bindings and keep `onHeartToggle`, letting the part own the flag it now keeps, so the heart still fills and empties on a click and a reload still starts unsaved; B keep the bindings and leave both page checks permanently blocked; C stop and ask the instructor to change the kit rule. Impact: FR-012 and FR-040 stay met; what the page loses is the ability to read which stays are saved, which no documented copy needs. | A, chosen by the student, who also removed the two stale story props by hand and will run pnpm ds:review Card again before the page checks — Card's review record reads invalid while its scope names a prop that no longer exists, which is why the catalog now reports failed rather than stale | answered |
+| Q-31 | Revision 9 — the Home card row's width, measured in Chromium at 1440x1024: the header section and `.ds-navigation--main` are 1120 (x 160 to 1280), the hero photo band is 1120, and the four stay cards span x 78 to 1362, a 1284 row overflowing the band by 82 on each side, with `stay-list` scrollWidth 1202 against clientWidth 1120. The report described the cards as narrower than a 1280 band; 1280 is the root's border-box, which already contains its 80 of `padding-inline`. Choices: A widen the band to the cards in page CSS alone, root max-width 1440 and padding-inline 78, keeping the cards Figma-exact at 303; B scale the cards to 302 and drop the root padding for a 1280 band; C scale the cards to 262 so 4x262 + 3x24 = 1120, the width the header and hero band already measure, leaving both untouched. Impact: FR-010 grid geometry, Q-13's 1120 content width, and Q-17's "keep 303px cards, widen the stay band". | C, chosen by the student, which supersedes Q-17 and needs Card revision 11's additive `width` prop | answered |
+| Q-32 | Revision 9 — the review dimension tags, measured: in review-pair-1 and review-pair-2 each tag renders 548 wide by 20 high in the row above its review, and in review-pair-3, which holds only a tag and a review, the tag renders 548 by 113 beside the review instead of above it, because the section is a two-column grid with the default row flow and the default stretch alignment on both axes. Choices: A page CSS on the three sections — `justify-items: start` and `align-items: start` on all three, and a single column on review-pair-3; B an additive Tag plan revision pinning the bar's own size, which would still need the page CSS change for review-pair-3's placement; C leave it as it renders. Impact: FR-041's dimension tag, and the filters, which hide reviews. | A, chosen by the student. The Tag part is a compact inline-flex bar and is not the cause, so it is not touched; `grid-auto-flow` is left alone so hiding a review reflows exactly as it does today | answered |
+| Q-33 | Revision 9 — Card's catalog hashes and the new prop's scope. Card revision 11 changed `Card.tsx` only, so `codeHash` moves to 526e44d7 and `cssHash` stays dac11829; a changed part is blocked until the student reviews it again. `width` is a number prop, so `catalog.mjs` gives it no finite options and `review-stories.mjs` never records it as scope — which is why a page may pass it, unlike revision 5's boolean `heartSaved`. Choices: A refresh codeHash, leave cssHash, and pass `width: 262` as a static prop on all twelve cards; B refresh both hashes. | A, from `pnpm ds:catalog Card`; the student re-reviews Card before the page checks are run (kit rule) | answered |
+
+| Q-34 | Revision 10 — Card's catalog hashes after Card revision 12. That revision appended one CSS declaration and changed no TypeScript, so `cssHash` moves from dac11829 to 31ca0360 and `codeHash` stays at 526e44d7; a changed part is blocked until the student reviews it again, and one review now covers revisions 11 and 12 together. Choices: A refresh the one hash that moved and leave the other at its correct value, recording why; B rewrite both, which would present an unchanged value as though it had moved. Impact: none on layout, markup or copy — only the catalog block and the two digest lines. | A, from `pnpm ds:catalog Card`; the student reviews Card once more before the page checks are run (kit rule) | answered |
+
+| Q-35 | Revision 11 — Card's `cssHash` after a comment fix. `pnpm ds:guard` reported one error, G10, at `src/components/Card/Card.css:463`: the comment Card revision 12 appended quoted the source's star colour as a literal `#222222`, and G10 scans component CSS for hard-coded colours without skipping comments. The comment was reworded; no selector, declaration or value changed and Card renders identically, confirmed by `pnpm ai:check Card` and `pnpm ai:verify Card` (10 stories, 10 plays) passing again and `pnpm ds:guard` returning to 0 errors with its 17 pre-existing warnings. The bytes moved, so `cssHash` moved from 31ca0360 to f2bdaa9a while `codeHash` stays 526e44d7, which invalidates the review the student had just completed. Choices: A refresh the hash here and ask the student to review Card once more; B restore the literal in the comment to keep the old hash, leaving a guard error in the tree; C leave the hash stale and let both page checks block indefinitely. Impact: none on layout, markup, copy or rendering — only the catalog block and the two digest lines. | A, as an AI interpretation forced by a guard error this AI introduced, surfaced here for the student to reject at approval | AI interpretation, surfaced at approval |
+
+All questions are resolved, so `open_questions: 0`. Every row above records either a choice the student made in chat or a kit rule with its evidence. Revision 9 supersedes Q-17's card-width decision and Q-03's Tile wrapper, the latter already replaced in revision 7; revision 10 adds Q-34; revision 11 adds Q-35, and neither changes any layout, markup or copy.

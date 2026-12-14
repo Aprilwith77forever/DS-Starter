@@ -107,6 +107,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--spacing) * 6);
+  justify-items: start;
+  align-items: start;
   grid-row: 9;
   grid-column: 1 / -1;
 }
@@ -114,13 +116,17 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--spacing) * 6);
+  justify-items: start;
+  align-items: start;
   grid-row: 10;
   grid-column: 1 / -1;
 }
 .page-ListingDetail__review-pair-3 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--spacing) * 6);
+  justify-items: start;
+  align-items: start;
   grid-row: 11;
   grid-column: 1 / -1;
 }

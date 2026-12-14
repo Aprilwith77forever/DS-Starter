@@ -457,3 +457,17 @@
 .ds-card--link {
   text-decoration: none;
 }
+
+/* ── Revision 12: the Default Card's star in the primary color. This is a
+   deliberate deviation from Figma variant 238:2494, where imgStar1 fills with
+   the same dark value as the rating text beside it; the student instructed it,
+   and §6 of the plan records it as a deviation rather than a match. The path
+   already fills with currentColor and .ds-card__star declares no color of its
+   own, so this one declaration is the whole change and the verbatim source
+   geometry is untouched. It is scoped to the Default Card because
+   .ds-card__star is shared with the Reservation Card, whose star keeps the
+   color the source declares. ── */
+
+.ds-card--default .ds-card__star {
+  color: var(--color-primary);
+}
