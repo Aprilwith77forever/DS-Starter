@@ -1,4 +1,5 @@
 .page-ListingDetail {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 93.25);
   column-gap: calc(var(--spacing) * 20);
@@ -11,10 +12,15 @@
   grid-row: 1;
   grid-column: 1 / -1;
 }
+.page-ListingDetail__header-menu {
+  position: absolute;
+  top: calc(var(--spacing) * 20.25);
+  right: calc(var(--spacing) * 40);
+}
 .page-ListingDetail__photo-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, calc(var(--spacing) * 72));
   gap: calc(var(--spacing) * 2);
   grid-row: 2;
   grid-column: 1 / -1;
@@ -69,11 +75,14 @@
   grid-row: 5;
   grid-column: 1;
 }
+.page-ListingDetail__host-avatar {
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  flex-shrink: 0;
+}
 .page-ListingDetail__info-right {
-  position: sticky;
-  top: calc(var(--spacing) * 6);
   align-self: start;
-  grid-row: 6;
+  grid-row: 4 / 7;
   grid-column: 2;
 }
 .page-ListingDetail__reviews-heading {
@@ -86,9 +95,11 @@
 }
 .page-ListingDetail__reviews-filters {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   gap: calc(var(--spacing) * 2);
   align-content: flex-start;
+  align-self: start;
   grid-row: 8;
   grid-column: 2;
 }
@@ -151,4 +162,24 @@
 .page-ListingDetail__photo-overlay {
   grid-row: 17;
   grid-column: 1 / -1;
+}
+.page-ListingDetail__overlay-photo-1 {
+  width: 100%;
+  height: auto;
+}
+.page-ListingDetail__overlay-photo-2 {
+  width: 100%;
+  height: auto;
+}
+.page-ListingDetail__overlay-photo-3 {
+  width: 100%;
+  height: auto;
+}
+.page-ListingDetail__overlay-photo-4 {
+  width: 100%;
+  height: auto;
+}
+.page-ListingDetail__overlay-photo-5 {
+  width: 100%;
+  height: auto;
 }

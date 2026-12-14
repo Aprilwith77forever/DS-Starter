@@ -1141,9 +1141,9 @@
           ]
         }
       ],
-      "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard; appearance:true, keyboard:true; yes",
-      "reviewedAt": "2026-12-13T12:04:46.160Z",
-      "note": "yes",
+      "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-14T18:24:10.633Z",
+      "note": "",
       "checklist": [
         {
           "id": "appearance",
@@ -1180,17 +1180,52 @@
           "props": {
             "type": "reservation"
           }
+        },
+        {
+          "story": "DefaultCardHeartToggle",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "default"
+          }
+        },
+        {
+          "story": "DefaultCardHeartSaved",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "default"
+          }
+        },
+        {
+          "story": "HeartlessVariants",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "sleep"
+          }
+        },
+        {
+          "story": "HeartlessVariants",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "reservation"
+          }
+        },
+        {
+          "story": "DefaultCardLink",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {
+            "type": "default"
+          }
         }
       ],
       "behavior": {
         "decision": "approved",
-        "codeHash": "135a0ccc1e6f8b2358ca3a936c684fac69d67aeab94e89100cbe07f2f173f6e9",
-        "cssHash": "3e2d6a333d6c7adb20a539509b7b7e225dcb0ff8596d4030b101d5c6492d6b83",
+        "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
+        "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
         "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
       },
       "visual": {
         "decision": "approved",
-        "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
       }
     },
     "Accordion": {
@@ -1753,38 +1788,45 @@
       "scope": [
         {
           "props": {
-            "type": "main"
+            "type": "main",
+            "menuOpen": false
           },
           "states": [
             "default",
-            "static"
+            "focus"
           ]
         },
         {
           "props": {
-            "type": "stays"
+            "type": "stays",
+            "menuOpen": false
           },
           "states": [
             "default",
-            "static"
+            "focus"
           ]
         },
         {
           "props": {
-            "type": "expanded"
+            "type": "expanded",
+            "menuOpen": false
           },
           "states": [
             "default",
-            "static"
+            "focus"
           ]
         }
       ],
-      "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation; appearance:true; ",
-      "reviewedAt": "2026-12-13T12:04:26.733Z",
+      "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-14T16:16:20.178Z",
       "note": "",
       "checklist": [
         {
           "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
           "passed": true
         }
       ],
@@ -1793,33 +1835,36 @@
           "story": "MainNavigation",
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
-            "type": "main"
+            "type": "main",
+            "menuOpen": false
           }
         },
         {
           "story": "StaysNavigation",
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
-            "type": "stays"
+            "type": "stays",
+            "menuOpen": false
           }
         },
         {
           "story": "ExpandedStaysNavigation",
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
-            "type": "expanded"
+            "type": "expanded",
+            "menuOpen": false
           }
         }
       ],
       "behavior": {
         "decision": "approved",
-        "codeHash": "5c17b778507901fc7a2428d9452e0b8bfb0ea98041b3a22323116d1b77117a9a",
-        "cssHash": "a2baebae230eed611e2a4097efb2dd24e61ed7ad8b1abfe094f1fe60859d253a",
+        "codeHash": "ade9cf2d1179267b7b269bb2eb562ee86828092dc678bf6b455a1da5f8cd4760",
+        "cssHash": "b4192942405e2f1e6b3310f9f326232e1ca8014e448e44aaf300fa257312e791",
         "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
       },
       "visual": {
         "decision": "approved",
-        "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
       }
     }
   },
@@ -3246,6 +3291,420 @@
         "visual": {
           "decision": "approved",
           "tokensHash": "f6040f0994573528d3b731068b29dbc19a137a8baf325419e509e552b4c7caa1"
+        }
+      }
+    },
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "main"
+            },
+            "states": [
+              "default",
+              "static"
+            ]
+          },
+          {
+            "props": {
+              "type": "stays"
+            },
+            "states": [
+              "default",
+              "static"
+            ]
+          },
+          {
+            "props": {
+              "type": "expanded"
+            },
+            "states": [
+              "default",
+              "static"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation; appearance:true; ",
+        "reviewedAt": "2026-12-13T12:04:26.733Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main"
+            }
+          },
+          {
+            "story": "StaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "stays"
+            }
+          },
+          {
+            "story": "ExpandedStaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "expanded"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "5c17b778507901fc7a2428d9452e0b8bfb0ea98041b3a22323116d1b77117a9a",
+          "cssHash": "a2baebae230eed611e2a4097efb2dd24e61ed7ad8b1abfe094f1fe60859d253a",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard; appearance:true, keyboard:true; yes",
+        "reviewedAt": "2026-12-13T12:04:46.160Z",
+        "note": "yes",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {}
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default"
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep"
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "135a0ccc1e6f8b2358ca3a936c684fac69d67aeab94e89100cbe07f2f173f6e9",
+          "cssHash": "3e2d6a333d6c7adb20a539509b7b7e225dcb0ff8596d4030b101d5c6492d6b83",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        }
+      }
+    },
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "& \"D:\\VS Code\\npm-global\\pnpm.cmd\" storybook",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "main",
+              "menuOpen": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigation; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T13:01:05.826Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main",
+              "menuOpen": false
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "ade9cf2d1179267b7b269bb2eb562ee86828092dc678bf6b455a1da5f8cd4760",
+          "cssHash": "b4192942405e2f1e6b3310f9f326232e1ca8014e448e44aaf300fa257312e791",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Card",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=238-2378&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "heartSaved": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default",
+              "heartSaved": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep",
+              "heartSaved": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation",
+              "heartSaved": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "default",
+              "heartSaved": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "sleep",
+              "heartSaved": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "reservation",
+              "heartSaved": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard, DefaultCardHeartToggle, DefaultCardHeartSaved, HeartlessVariants, HeartlessVariants, DefaultCardLink; appearance:true, keyboard:true; yes",
+        "reviewedAt": "2026-12-14T16:14:00.997Z",
+        "note": "yes",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "Default",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "heartSaved": false
+            }
+          },
+          {
+            "story": "DefaultCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default",
+              "heartSaved": false
+            }
+          },
+          {
+            "story": "SleepCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep",
+              "heartSaved": false
+            }
+          },
+          {
+            "story": "ReservationCard",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation",
+              "heartSaved": false
+            }
+          },
+          {
+            "story": "DefaultCardHeartToggle",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default",
+              "heartSaved": false
+            }
+          },
+          {
+            "story": "DefaultCardHeartSaved",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default",
+              "heartSaved": true
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "sleep",
+              "heartSaved": true
+            }
+          },
+          {
+            "story": "HeartlessVariants",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "reservation",
+              "heartSaved": true
+            }
+          },
+          {
+            "story": "DefaultCardLink",
+            "file": "src\\components\\Card\\Card.stories.tsx",
+            "props": {
+              "type": "default",
+              "heartSaved": false
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "f3d98360720d51975f15db3c55d2aaccf1df4a6198043800022be1abe7e4febf",
+          "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
         }
       }
     }

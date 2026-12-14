@@ -1,8 +1,8 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 4
-status: review-required
+revision: 8
+status: approved
 source_kind: spec
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
 facts_complete: true
@@ -13,7 +13,13 @@ open_questions: 0
 
 Two pages, Home (/) and ListingDetail (/listing), assembled only from catalog parts and the student's documented copy. Every behavior the kit's reviewed part APIs cannot carry was settled in chat (Q-01…Q-14) and is listed below as left out or re-parted; nothing is invented.
 
-Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The saved Figma screen pictures (`my-website/figma/Home.png`, `my-website/figma/ListingDetail.png`) rendered blank, so all sizes and copy come from the documents and the chat answers, not from the pictures.
+Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The saved Figma screen pictures (`my-website/figma/Home.png`, `my-website/figma/ListingDetail.png`) rendered blank, so all sizes and copy come from the documents and the chat answers, not from the pictures. The specs later confirmed frames 2674-2529 (Home) and 2675-3362 (Listing Detail); on 2026-12-13 the student chose to keep the saved blank pictures, so no Figma size enters this plan (Q-16).
+
+Revision 5 fixes five rendered-layout bugs the student reported on 2026-12-13 against those frames: overlapping stay cards, drifting review filters, a Reservation card that can cover content, the Expanded Stays Navigation not sitting over the hero photo, and photos spilling out of their frames. All fixes are layout-only CSS (Q-17, Q-18): the hero photo becomes an absolutely positioned bottom layer inside a fixed-height clipped band with the search bar in the same grid cell above it (the only overlapping pair on the site); the stay grid keeps the Card part's own 303px width in four fixed 303px columns centred in a 1284px band; photo containers get fixed sizes with overflow hidden and width-filling images; the review filters stack in one column beside the scale; the Reservation card is static in its 373px column. No component API, copy, interaction or approved behavior changes.
+
+Revision 7 wires the interactions that Navigation revisions 3, Card revisions 5 to 7 and Card revision 9 added to the parts, which is what Q-01, Q-02 and Q-03 had left out because the parts could not carry them at the time. Home's hero Expanded bar takes typed text through `onSearchChange` with the four cells' text held in page state; both headers take `onAvatarClick` for a signed-in guest called ABC whose avatar is users-icon7; eleven of Home's twelve stay cards take `heartSaved` and `onHeartToggle`, and the first card links to /listing through Card's own new `href` instead of a clickable Tile wrapper, so all four cards in a row are the same element with the same box and only card 1 navigates. /listing's reservation card takes `onReserveClick`, and its note line — the only thing that changes — swaps to the student's confirmation copy, held in page state so a reload clears it. /listing's header also gains the kit Drop Down with Help, More and Information Centre, shown only after the hamburger is clicked; Home's header has none. Two /listing sentences lose the word "prototype". No part CSS is overridden, no section becomes conditional, and every length stays a Layout token.
+
+Revision 8 removes the eleven `heartSaved` bindings the paragraph above describes, and changes nothing else. Card revision 10 removed that prop from the part and gave the heart its own internal flag, because `scripts/lib/page-flow.mjs` treats every finite-valued prop of a student-reviewed part as review scope a page may not bind, and `scripts/lib/catalog.mjs` gives every boolean prop finite options — so revision 7's bindings could never pass `pnpm ai:check-page`. Home's cards 2 to 12 now bind only `onHeartToggle`, which reports each click while the part flips its own heart, so the documented behavior is unchanged and a reload still starts unsaved. Card's `codeHash` moves to revision 10's value while its `cssHash` stays the same, because revision 10 touched no CSS. Every other line of revision 7 is byte-identical, including the eleven `onHeartToggle` purposes, which still read accurately: a click does save or unsave that stay.
 
 ```page-spec
 {
@@ -21,82 +27,88 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
   "locale": "en",
   "catalog": {
     "Navigation": {
-      "codeHash": "5c17b778507901fc7a2428d9452e0b8bfb0ea98041b3a22323116d1b77117a9a",
-      "cssHash": "a2baebae230eed611e2a4097efb2dd24e61ed7ad8b1abfe094f1fe60859d253a",
+      "codeHash": "ade9cf2d1179267b7b269bb2eb562ee86828092dc678bf6b455a1da5f8cd4760",
+      "cssHash": "b4192942405e2f1e6b3310f9f326232e1ca8014e448e44aaf300fa257312e791",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Card": {
-      "codeHash": "135a0ccc1e6f8b2358ca3a936c684fac69d67aeab94e89100cbe07f2f173f6e9",
-      "cssHash": "3e2d6a333d6c7adb20a539509b7b7e225dcb0ff8596d4030b101d5c6492d6b83",
+      "codeHash": "b766d2efecefd2c91c894286bba64c5b2ec1d7525a86b3ddd2e557aa66c7adad",
+      "cssHash": "dac11829d73e319676b0268d0170c4ad1f0e5b407f5a27870ee6b189865930a6",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+    },
+    "Dropdown": {
+      "codeHash": "a1fe73fe17ac429245a5e9c42cae86c24415f5d532e42ca9827ba39772dcbaad",
+      "cssHash": "02a67f3d2fa085685d21510a8cd90adb7403fc83d33d42cd1a8605b4fdaba629",
+      "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894",
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Callout": {
       "codeHash": "7112c83b9f6f909d15d9e15b6bd72af4585bbcba641ffa5519fb185b1a7324de",
       "cssHash": "630082fb3d2ea15afa8ecdc2d070ecd0694d86bd21b7668c336d995ff55ab258",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Tabs": {
       "codeHash": "12b3c9f112273a17aa85c73ae36290cbec008193c4d8fbc2880fcd29a3b4745c",
       "cssHash": "3de3b06944eace51365e395caf00e2ddbfc956a706603747bb9f464c84472f2a",
       "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Link": {
       "codeHash": "760188aa7a1d190b9edf279f03a69ce7c6966fd5b34e02ae6baea76463f0c327",
       "cssHash": "bc9051bd03946c8e79bbd81ec07e9d1eef582b2b25c2c4f4eb28c9745ce9e0e9",
       "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Button": {
       "codeHash": "fcddf65197e8c4ca9461942691ae4b4c2c9e99d176f8b34d5000a0153210d5c0",
       "cssHash": "4229e968ad238c05bcb713b7986f509e494cdf988019cafc7cdfaea530cb15bb",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Icon": {
       "codeHash": "b1dea3d1ba435fed9971acfdfcfabc13406de26beaf0b48f038178cceeb3a525",
       "cssHash": "90618475f26ad96e8828c508cc9ea804b463da82c89814896a777d24834fe580",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Text": {
       "codeHash": "6a4988876058e71f062874b336212e9d0be9833fcec2949a77409f5818013fd7",
       "cssHash": "3324044cee78fc329d9cb2df9e9a6eeb153eef8c25f168a79ff797f875a43b5d",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Review": {
       "codeHash": "07ecfd0365862fd5f9990b441dadff2ed30268ad3ff6f582861e14b5a5ae3361",
       "cssHash": "ed9925347e86776e9a658759e1cd92302e0a12a16956143d7b60c85ebfd20a7e",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Tile": {
       "codeHash": "e24b336b4990f4656b9fedfa1383c65fbcc844a9fb4b6c9576c814876150ec51",
       "cssHash": "8f1cc36dcd38fcae79b9245961b46325495f46df43e1f0fd7792fb79f8e33140",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Modal": {
       "codeHash": "ed4690ac9e1773c3a8855177a1deae76d152dfa26afe2aa90bd26d881496d72d",
       "cssHash": "163f3645a1594ce790877aaa6ab7e58de946f499112b72148f06499f8799b15a",
       "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "IconButton": {
       "codeHash": "74a18609328cc083136d57b58a26fec89587b54e70de3fad5944bcb6487a9068",
       "cssHash": "a27e8a6f1ab6702d959f2edc200e965706d18d29a474486e29f47995835e56c8",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
     "Tag": {
       "codeHash": "6942312f4c3e594dccfb359cd3a1a35588dcb9cd3817995dc4db473ba9b3a74b",
       "cssHash": "a409b276e70a6b728991eadcc194764fd530b1abfbb1002bad4971885d816292",
       "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894",
-      "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+      "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     }
   },
   "pages": [
@@ -113,8 +125,13 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
             {
               "id": "main-nav",
               "component": "Navigation",
-              "props": { "type": "main", "logoAlt": "Airbnb", "anywhereLabel": "Anywhere", "anyWeekLabel": "Any week", "addGuestsLabel": "Add guests", "hostLabel": "Log in" },
-              "bindings": { "logoSrc": { "name": "logoImage", "purpose": "The header logo picture logo.png from my-assets/images" } },
+              "props": { "type": "main", "logoAlt": "Airbnb", "anywhereLabel": "Anywhere", "anyWeekLabel": "Any week", "addGuestsLabel": "Add guests" },
+              "bindings": {
+                "logoSrc": { "name": "logoImage", "purpose": "The header logo picture logo.png from my-assets/images" },
+                "hostLabel": { "name": "hostLabel", "purpose": "Log in while signed out, ABC once the avatar has been clicked" },
+                "avatarSrc": { "name": "avatarImage", "purpose": "Nothing while signed out, so the reconstructed silhouette shows; users-icon7.png from my-assets/images once signed in" },
+                "onAvatarClick": { "name": "toggleSignedIn", "purpose": "Signs the guest in as ABC or out again; it navigates nowhere" }
+              },
               "states": ["default"]
             }
           ]
@@ -138,7 +155,11 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
             {
               "id": "expanded-nav",
               "component": "Navigation",
-              "props": { "type": "expanded", "fields": [ { "label": "Where", "value": "Anywhere" }, { "label": "Check in", "value": "Add dates" }, { "label": "Check out", "value": "Add dates" }, { "label": "Who", "value": "Add guests" } ] },
+              "props": { "type": "expanded" },
+              "bindings": {
+                "fields": { "name": "searchFields", "purpose": "The four cells and the text they currently show — Where, Check in, Check out, Who — held in page state and starting at the documented words" },
+                "onSearchChange": { "name": "handleSearchChange", "purpose": "Stores what the guest types in the cell that reported it, so the bar keeps the text and a reload starts again from the documented words" }
+              },
               "states": ["default"]
             }
           ]
@@ -147,95 +168,87 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
           "id": "stay-list",
           "items": [
             {
-              "id": "stay-link-1",
-              "component": "Tile",
-              "props": { "variant": "clickable", "href": "/listing" },
-              "children": [
-                {
-                  "id": "stay-card-1",
-                  "component": "Card",
-                  "props": { "type": "default", "title": "Palm Court Pool Villa", "metaLines": ["Ubud, Bali", "Dec 18–20"], "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "imageAlt": "Palm Court Pool Villa, Ubud, Bali" },
-                  "bindings": { "imageSrc": { "name": "stayImage1", "purpose": "Picture of stay 1, detail-house-front.png" } },
-                  "states": ["default"]
-                }
-              ],
+              "id": "stay-card-1",
+              "component": "Card",
+              "props": { "type": "default", "href": "/listing", "title": "Palm Court Pool Villa", "metaLines": ["Ubud, Bali", "Dec 18–20"], "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "imageAlt": "Palm Court Pool Villa, Ubud, Bali" },
+              "bindings": { "imageSrc": { "name": "stayImage1", "purpose": "Picture of stay 1, detail-house-front.png" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-2",
               "component": "Card",
               "props": { "type": "default", "title": "Maple Garden Machiya", "metaLines": ["Arashiyama, Kyoto", "Dec 5–7"], "price": "$1,500 HKD", "priceUnit": "night", "rating": "4.88", "imageAlt": "Maple Garden Machiya, Arashiyama, Kyoto" },
-              "bindings": { "imageSrc": { "name": "stayImage2", "purpose": "Picture of stay 2, house-front.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage2", "purpose": "Picture of stay 2, house-front.jpg" }, "onHeartToggle": { "name": "toggleHeart2", "purpose": "Saves stay 2 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-3",
               "component": "Card",
               "props": { "type": "default", "title": "Cliffside White Villa", "metaLines": ["Oia, Santorini", "Nov 21–23"], "price": "$2,100 HKD", "priceUnit": "night", "rating": "4.91", "imageAlt": "Cliffside White Villa, Oia, Santorini" },
-              "bindings": { "imageSrc": { "name": "stayImage3", "purpose": "Picture of stay 3, interior-lounge.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage3", "purpose": "Picture of stay 3, interior-lounge.jpg" }, "onHeartToggle": { "name": "toggleHeart3", "purpose": "Saves stay 3 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-4",
               "component": "Card",
               "props": { "type": "default", "title": "Rainforest Canopy Cabin", "metaLines": ["Chiang Mai", "Dec 12–14"], "price": "$1,200 HKD", "priceUnit": "night", "rating": "4.79", "imageAlt": "Rainforest Canopy Cabin, Chiang Mai" },
-              "bindings": { "imageSrc": { "name": "stayImage4", "purpose": "Picture of stay 4, modern-house.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage4", "purpose": "Picture of stay 4, modern-house.jpg" }, "onHeartToggle": { "name": "toggleHeart4", "purpose": "Saves stay 4 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-5",
               "component": "Card",
               "props": { "type": "default", "title": "Oceanfront Stilt House", "metaLines": ["Phuket", "Nov 18–20"], "price": "$3,300 HKD", "priceUnit": "night", "rating": "4.94", "imageAlt": "Oceanfront Stilt House, Phuket" },
-              "bindings": { "imageSrc": { "name": "stayImage5", "purpose": "Picture of stay 5, living-falt.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage5", "purpose": "Picture of stay 5, living-falt.jpg" }, "onHeartToggle": { "name": "toggleHeart5", "purpose": "Saves stay 5 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-6",
               "component": "Card",
               "props": { "type": "default", "title": "Sunlit Garden Suite", "metaLines": ["Canggu, Bali", "Dec 1–3"], "price": "$1,700 HKD", "priceUnit": "night", "rating": "4.82", "imageAlt": "Sunlit Garden Suite, Canggu, Bali" },
-              "bindings": { "imageSrc": { "name": "stayImage6", "purpose": "Picture of stay 6, interior-room.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage6", "purpose": "Picture of stay 6, interior-room.jpg" }, "onHeartToggle": { "name": "toggleHeart6", "purpose": "Saves stay 6 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-7",
               "component": "Card",
               "props": { "type": "default", "title": "Marble Lagoon Villa", "metaLines": ["Maldives", "Dec 8–10"], "price": "$4,500 HKD", "priceUnit": "night", "rating": "4.99", "imageAlt": "Marble Lagoon Villa, Maldives" },
-              "bindings": { "imageSrc": { "name": "stayImage7", "purpose": "Picture of stay 7, interior-falt.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage7", "purpose": "Picture of stay 7, interior-falt.jpg" }, "onHeartToggle": { "name": "toggleHeart7", "purpose": "Saves stay 7 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-8",
               "component": "Card",
               "props": { "type": "default", "title": "Quiet Bamboo Studio", "metaLines": ["Sidemen, Bali", "Nov 25–27"], "price": "$980 HKD", "priceUnit": "night", "rating": "4.87", "imageAlt": "Quiet Bamboo Studio, Sidemen, Bali" },
-              "bindings": { "imageSrc": { "name": "stayImage8", "purpose": "Picture of stay 8, bedroom.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage8", "purpose": "Picture of stay 8, bedroom.jpg" }, "onHeartToggle": { "name": "toggleHeart8", "purpose": "Saves stay 8 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-9",
               "component": "Card",
               "props": { "type": "default", "title": "Coral Bay Bungalow", "metaLines": ["Nusa Penida, Bali", "Dec 15–17"], "price": "$1,350 HKD", "priceUnit": "night", "rating": "4.83", "imageAlt": "Coral Bay Bungalow, Nusa Penida, Bali" },
-              "bindings": { "imageSrc": { "name": "stayImage9", "purpose": "Picture of stay 9, house-exterior.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage9", "purpose": "Picture of stay 9, house-exterior.jpg" }, "onHeartToggle": { "name": "toggleHeart9", "purpose": "Saves stay 9 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-10",
               "component": "Card",
               "props": { "type": "default", "title": "Vineyard Stone House", "metaLines": ["Tuscany, Italy", "Jan 4–6"], "price": "$2,400 HKD", "priceUnit": "night", "rating": "4.90", "imageAlt": "Vineyard Stone House, Tuscany, Italy" },
-              "bindings": { "imageSrc": { "name": "stayImage10", "purpose": "Picture of stay 10, house-yard.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage10", "purpose": "Picture of stay 10, house-yard.jpg" }, "onHeartToggle": { "name": "toggleHeart10", "purpose": "Saves stay 10 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-11",
               "component": "Card",
               "props": { "type": "default", "title": "Alpine Lake Chalet", "metaLines": ["Interlaken, Switzerland", "Jan 11–13"], "price": "$2,800 HKD", "priceUnit": "night", "rating": "4.93", "imageAlt": "Alpine Lake Chalet, Interlaken, Switzerland" },
-              "bindings": { "imageSrc": { "name": "stayImage11", "purpose": "Picture of stay 11, interior-sofa.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage11", "purpose": "Picture of stay 11, interior-sofa.jpg" }, "onHeartToggle": { "name": "toggleHeart11", "purpose": "Saves stay 11 or unsaves it again" } },
               "states": ["default"]
             },
             {
               "id": "stay-card-12",
               "component": "Card",
               "props": { "type": "default", "title": "Desert Dome Retreat", "metaLines": ["Jaisalmer, India", "Jan 18–20"], "price": "$860 HKD", "priceUnit": "night", "rating": "4.77", "imageAlt": "Desert Dome Retreat, Jaisalmer, India" },
-              "bindings": { "imageSrc": { "name": "stayImage12", "purpose": "Picture of stay 12, house-large.jpg" } },
+              "bindings": { "imageSrc": { "name": "stayImage12", "purpose": "Picture of stay 12, house-large.jpg" }, "onHeartToggle": { "name": "toggleHeart12", "purpose": "Saves stay 12 or unsaves it again" } },
               "states": ["default"]
             }
           ]
@@ -361,16 +374,21 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
           "margin-inline": "auto",
           "padding-inline": "calc(var(--spacing) * 20)"
         },
-        "hero-photo": { "overflow": "hidden" },
-        "hero-background": { "width": "100%", "height": "auto" },
-        "hero-search": { "display": "flex", "justify-content": "center" },
-        "stay-list": { "display": "grid", "grid-template-columns": "repeat(4, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)" },
-        "escape-toggle": { "display": "flex", "justify-content": "center" },
-        "escape-offers": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "center" },
-        "favourites": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)" },
-        "footer-options": { "display": "grid", "grid-template-columns": "repeat(4, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)" },
-        "footer-help": { "display": "flex", "gap": "calc(var(--spacing) * 6)" },
-        "footer-legal": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "align-items": "center" }
+        "header": { "grid-row": "1", "grid-column": "1" },
+        "hero-photo": { "position": "relative", "overflow": "hidden", "height": "calc(var(--spacing) * 95)", "grid-row": "2", "grid-column": "1" },
+        "hero-background": { "position": "absolute", "top": "0", "left": "0", "width": "100%", "height": "auto" },
+        "hero-copy": { "grid-row": "3", "grid-column": "1" },
+        "hero-search": { "display": "flex", "justify-content": "center", "align-items": "center", "position": "relative", "grid-row": "2", "grid-column": "1" },
+        "stay-list": { "display": "grid", "grid-template-columns": "repeat(4, calc(var(--spacing) * 75.75))", "column-gap": "calc(var(--spacing) * 6)", "row-gap": "calc(var(--spacing) * 6)", "justify-content": "center", "grid-row": "4", "grid-column": "1" },
+        "escape-toggle": { "display": "flex", "justify-content": "center", "grid-row": "5", "grid-column": "1" },
+        "escape-offers": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "center", "grid-row": "6", "grid-column": "1" },
+        "favourites-heading": { "grid-row": "7", "grid-column": "1" },
+        "favourites": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "8", "grid-column": "1" },
+        "footer-heading": { "grid-row": "9", "grid-column": "1" },
+        "footer-tabs": { "grid-row": "10", "grid-column": "1" },
+        "footer-options": { "display": "grid", "grid-template-columns": "repeat(4, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "11", "grid-column": "1" },
+        "footer-help": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "grid-row": "12", "grid-column": "1" },
+        "footer-legal": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "align-items": "center", "grid-row": "13", "grid-column": "1" }
       },
       "media": []
     },
@@ -387,8 +405,26 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
             {
               "id": "main-nav",
               "component": "Navigation",
-              "props": { "type": "main", "logoAlt": "Airbnb", "anywhereLabel": "Anywhere", "anyWeekLabel": "Any week", "addGuestsLabel": "Add guests", "hostLabel": "Log in" },
-              "bindings": { "logoSrc": { "name": "logoImage", "purpose": "The header logo picture logo.png from my-assets/images" } },
+              "props": { "type": "main", "logoAlt": "Airbnb", "anywhereLabel": "Anywhere", "anyWeekLabel": "Any week", "addGuestsLabel": "Add guests" },
+              "bindings": {
+                "logoSrc": { "name": "logoImage", "purpose": "The header logo picture logo.png from my-assets/images" },
+                "hostLabel": { "name": "hostLabel", "purpose": "Log in while signed out, ABC once the avatar has been clicked" },
+                "avatarSrc": { "name": "avatarImage", "purpose": "Nothing while signed out, so the reconstructed silhouette shows; users-icon7.png from my-assets/images once signed in" },
+                "onAvatarClick": { "name": "toggleSignedIn", "purpose": "Signs the guest in as ABC or out again; it navigates nowhere" },
+                "onMenuToggle": { "name": "toggleMenu", "purpose": "Shows the header Drop Down while it is hidden and hides it while it is showing" }
+              },
+              "states": ["default"]
+            }
+          ]
+        },
+        {
+          "id": "header-menu",
+          "items": [
+            {
+              "id": "header-dropdown",
+              "component": "Dropdown",
+              "props": { "placeholder": "Menu", "items": [ { "value": "help", "label": "Help" }, { "value": "more", "label": "More" }, { "value": "information-centre", "label": "Information Centre" } ] },
+              "bindings": { "hidden": { "name": "menuHidden", "purpose": "True until the guest clicks the header's hamburger button" } },
               "states": ["default"]
             }
           ]
@@ -499,7 +535,11 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
             {
               "id": "reservation-card",
               "component": "Card",
-              "props": { "type": "reservation", "priceOriginal": "$2,900 HKD", "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "reviewCount": "112 reviews", "checkInLabel": "CHECK-IN", "checkIn": "Dec 18", "checkOutLabel": "CHECKOUT", "checkOut": "Dec 20", "guestsLabel": "GUESTS", "guests": "6 guests", "reserveLabel": "Reserve", "note": "You won't be charged yet", "lineItems": [ { "label": "2 nights × $2,600", "amount": "$5,200 HKD" }, { "label": "Cleaning fee", "amount": "$480 HKD" }, { "label": "Service fee", "amount": "$660 HKD" }, { "label": "Dry-season discount", "amount": "-$560 HKD", "tone": "success" } ], "totalLabel": "Total before taxes", "total": "$5,780 HKD" },
+              "props": { "type": "reservation", "priceOriginal": "$2,900 HKD", "price": "$2,600 HKD", "priceUnit": "night", "rating": "4.96", "reviewCount": "112 reviews", "checkInLabel": "CHECK-IN", "checkIn": "Dec 18", "checkOutLabel": "CHECKOUT", "checkOut": "Dec 20", "guestsLabel": "GUESTS", "guests": "6 guests", "reserveLabel": "Reserve", "lineItems": [ { "label": "2 nights × $2,600", "amount": "$5,200 HKD" }, { "label": "Cleaning fee", "amount": "$480 HKD" }, { "label": "Service fee", "amount": "$660 HKD" }, { "label": "Dry-season discount", "amount": "-$560 HKD", "tone": "success" } ], "totalLabel": "Total before taxes", "total": "$5,780 HKD" },
+              "bindings": {
+                "note": { "name": "reservationNote", "purpose": "The note under the Reserve block: the documented default, and the confirmation sentence once Reserve has been clicked. Page state, so a reload returns to the default" },
+                "onReserveClick": { "name": "reserveStay", "purpose": "Marks the stay reserved, which swaps the note and nothing else: the struck price, the price, the four fee rows and the total all stay as they are" }
+              },
               "states": ["default"]
             }
           ]
@@ -636,7 +676,7 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
               "id": "show-all-reviews",
               "component": "Button",
               "props": { "variant": "tertiary" },
-              "bindings": { "onClick": { "name": "showAllReviewsMessage", "purpose": "Shows the prototype note under the button" } },
+              "bindings": { "onClick": { "name": "showAllReviewsMessage", "purpose": "Shows the review-count note under the button" } },
               "children": ["Show all 112 reviews"],
               "states": ["default"]
             },
@@ -644,7 +684,7 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
               "id": "reviews-message",
               "component": "Text",
               "props": { "as": "p", "variant": "body-sm", "tone": "secondary" },
-              "bindings": { "children": { "name": "reviewsMessage", "purpose": "Showing 5 of 112 reviews in this prototype. after Show all 112 reviews is clicked, and empty before it" } },
+              "bindings": { "children": { "name": "reviewsMessage", "purpose": "Showing 5 of 112 reviews. after Show all 112 reviews is clicked, and empty before it" } },
               "states": ["default"]
             }
           ]
@@ -656,7 +696,7 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
             { "id": "know-checkin-head", "component": "Text", "props": { "as": "h3", "variant": "body" }, "children": ["Check-in time"], "states": ["default"] },
             { "id": "know-checkin-body", "component": "Text", "props": { "as": "p", "variant": "body" }, "children": ["After 3:00 pm. Self check-in with a gate code sent the day before."], "states": ["default"] },
             { "id": "know-booking-head", "component": "Text", "props": { "as": "h3", "variant": "body" }, "children": ["Booking conditions"], "states": ["default"] },
-            { "id": "know-booking-body", "component": "Text", "props": { "as": "p", "variant": "body" }, "children": ["Free cancellation for 48 hours. Payments are simulated in this prototype."], "states": ["default"] },
+            { "id": "know-booking-body", "component": "Text", "props": { "as": "p", "variant": "body" }, "children": ["Free cancellation for 48 hours."], "states": ["default"] },
             {
               "id": "know-booking-toggle",
               "component": "Button",
@@ -774,6 +814,7 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
       ],
       "layout": {
         "root": {
+          "position": "relative",
           "display": "grid",
           "grid-template-columns": "minmax(0, 1fr) calc(var(--spacing) * 93.25)",
           "column-gap": "calc(var(--spacing) * 20)",
@@ -783,7 +824,8 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
           "padding-inline": "calc(var(--spacing) * 20)"
         },
         "header": { "grid-row": "1", "grid-column": "1 / -1" },
-        "photo-grid": { "display": "grid", "grid-template-columns": "repeat(6, minmax(0, 1fr))", "grid-template-rows": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 2)", "grid-row": "2", "grid-column": "1 / -1" },
+        "header-menu": { "position": "absolute", "top": "calc(var(--spacing) * 20.25)", "right": "calc(var(--spacing) * 40)" },
+        "photo-grid": { "display": "grid", "grid-template-columns": "repeat(6, minmax(0, 1fr))", "grid-template-rows": "repeat(2, calc(var(--spacing) * 72))", "gap": "calc(var(--spacing) * 2)", "grid-row": "2", "grid-column": "1 / -1" },
         "photo-main": { "grid-column": "1 / 5", "grid-row": "1 / 3", "width": "100%", "height": "100%" },
         "photo-living": { "grid-column": "5", "grid-row": "1", "width": "100%", "height": "100%" },
         "photo-bedroom": { "grid-column": "6", "grid-row": "1", "width": "100%", "height": "100%" },
@@ -792,10 +834,11 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
         "show-all-photos": { "display": "flex", "justify-content": "flex-end", "grid-row": "3", "grid-column": "1 / -1" },
         "info-left": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 3)", "grid-row": "4", "grid-column": "1" },
         "info-host": { "display": "flex", "gap": "calc(var(--spacing) * 3)", "align-items": "center", "grid-row": "5", "grid-column": "1" },
-        "info-right": { "position": "sticky", "top": "calc(var(--spacing) * 6)", "align-self": "start", "grid-row": "6", "grid-column": "2" },
+        "host-avatar": { "width": "calc(var(--spacing) * 12)", "height": "calc(var(--spacing) * 12)", "flex-shrink": "0" },
+        "info-right": { "align-self": "start", "grid-row": "4 / 7", "grid-column": "2" },
         "reviews-heading": { "grid-row": "7", "grid-column": "1 / -1" },
         "reviews-scale": { "grid-row": "8", "grid-column": "1" },
-        "reviews-filters": { "display": "flex", "flex-wrap": "wrap", "gap": "calc(var(--spacing) * 2)", "align-content": "flex-start", "grid-row": "8", "grid-column": "2" },
+        "reviews-filters": { "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "gap": "calc(var(--spacing) * 2)", "align-content": "flex-start", "align-self": "start", "grid-row": "8", "grid-column": "2" },
         "review-pair-1": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "9", "grid-column": "1 / -1" },
         "review-pair-2": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "10", "grid-column": "1 / -1" },
         "review-pair-3": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "grid-row": "11", "grid-column": "1 / -1" },
@@ -804,7 +847,12 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
         "footer-breadcrumb": { "display": "flex", "gap": "calc(var(--spacing) * 2)", "align-items": "center", "grid-row": "14", "grid-column": "1 / -1" },
         "footer-help": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "grid-row": "15", "grid-column": "1 / -1" },
         "footer-legal": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "align-items": "center", "grid-row": "16", "grid-column": "1 / -1" },
-        "photo-overlay": { "grid-row": "17", "grid-column": "1 / -1" }
+        "photo-overlay": { "grid-row": "17", "grid-column": "1 / -1" },
+        "overlay-photo-1": { "width": "100%", "height": "auto" },
+        "overlay-photo-2": { "width": "100%", "height": "auto" },
+        "overlay-photo-3": { "width": "100%", "height": "auto" },
+        "overlay-photo-4": { "width": "100%", "height": "auto" },
+        "overlay-photo-5": { "width": "100%", "height": "auto" }
       },
       "media": []
     }
@@ -815,8 +863,8 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
 | Topic | Sourced facts and evidence | AI interpretation | Student decision/correction |
 |---|---|---|---|
 | Complete screens, sections, copy, data and optional matching images | plan.md Home + ListingDetail section tables, stay/escape/review/things-to-know data, footer tab options; spec.md FR-001..FR-051; every picture name checked against my-assets/images (12 stay photos, 5 detail photos, 6 avatars, logo, navigation-background) | The escape offer review count uses Card's own reviewCount slot (no separate Link; the documents give it no action). Review dimension Tags sit above their review inside each pair grid, because Review has no tag slot and page CSS cannot place parts. | Nav words given in chat: pill Anywhere / Any week / Add guests; hero values Anywhere / Add dates / Add dates / Add guests |
-| Parts, public props, eligible scope and versions | Catalog of 2026-12-13: Navigation, Card, Callout, Tabs, Link, Button approved_scope with the reviewed prop/state combinations used here; Icon, Text, Tile, Modal, IconButton, Tag, Review starter or approved_scope | Show/hide is carried by the native hidden attribute bound to page state on the parts that accept native attributes (Card, Link, Review, Tag, Tile), because sections cannot be conditional in the generator. Text has no native attributes, so its six show/hide items (the escape offers heading, the prototype note and the four expandable lines) take their words from a children data slot: the exact text, or empty while hidden. Sleeping options and review filters use Tile selectable (it has selected + onSelectedChange); Button has no selected prop. | Q-03 Tile link on first card; Q-04 Tile selectable; Q-08 Tag beside the row; Q-09 Modal + IconButton for the photo overlay; Q-15 drops the floating window |
-| Routes, events, and real/demo outcomes | / and /listing from plan.md; every documented action mapped to a binding in the page-spec; all outcomes are demo text from the documents | "See all reviews", "Message host" and the two "See more" toggles are Buttons (actions), following the Q-07 answer; Links keep only real navigation (/, Google Maps). Reserve clicks, heart toggle, avatar login, hero typing and the header Drop Down are left out per Q-01..Q-03. The three scroll behaviors (See all reviews scrolling, and the floating window's show / scroll-up / close) are left out per Q-15 because the kit's page check forbids direct DOM access; "See all reviews" stays as a Button that only shows its label. | Q-01 Figma bar, no typing; Q-02 header shows only; Q-07 kit Buttons |
+| Parts, public props, eligible scope and versions | Catalog of 2026-12-14 for Navigation (revision 3) and Card (revisions 5 to 9), re-hashed after those part revisions, and Dropdown added as an unchanged starter with full public API; the other eleven parts keep the catalog of 2026-12-13, with every tokens hash moved to the current f7a53a61 value | Show/hide is carried by the native hidden attribute bound to page state on the parts that accept native attributes (Card, Dropdown, Link, Review, Tag, Tile), because sections cannot be conditional in the generator. Text has no native attributes, so its six show/hide items (the escape offers heading, the review-count note and the four expandable lines) take their words from a children data slot: the exact text, or empty while hidden. Sleeping options and review filters use Tile selectable (it has selected + onSelectedChange); Button has no selected prop. | Q-03 Tile link on first card, superseded by Q-25; Q-04 Tile selectable; Q-08 Tag beside the row; Q-09 Modal + IconButton for the photo overlay; Q-15 drops the floating window |
+| Routes, events, and real/demo outcomes | / and /listing from plan.md; every documented action mapped to a binding in the page-spec; all outcomes are local page state and copy from the documents | "See all reviews", "Message host" and the two "See more" toggles are Buttons (actions), following the Q-07 answer; Links keep only real navigation (/, Google Maps). Revision 7 wires the five behaviors Q-01 to Q-03 had to leave out, because the parts now carry them: hero typing through onSearchChange, avatar sign-in through onAvatarClick on both headers, the heart through heartSaved and onHeartToggle on eleven stay cards, the Reserve click through onReserveClick whose only outcome is the note line, and the header Drop Down shown and hidden by onMenuToggle. Card 1 links through Card's own href instead of a clickable Tile wrapper. Every outcome stays in page state with documented copy, so nothing is stored and a reload clears it. The three scroll behaviors (See all reviews scrolling, and the floating window's show / scroll-up / close) are left out per Q-15 because the kit's page check forbids direct DOM access; "See all reviews" stays as a Button that only shows its label. | Q-01, Q-02 and Q-03 superseded by Q-20; Q-07 kit Buttons |
 | Layout tokens, viewports and responsive behavior | Documents: 80px page margins, 64px between sections, 24px card gaps, 1120px widest content, 4 cards per row, 8px photo gaps, 280px floating window, 24px inset; tokens.css supplies --spacing 4px, so every length is calc(var(--spacing) * n) | The hero photo spans the 1120px content at its natural aspect: page CSS allows layout properties only, so no object-fit, no bottom radius and no dark overlay. The hidden escape offers leave one empty 64px row. "Show all photos" sits right-aligned under the photo grid because parts cannot be placed over images. | Q-06 photo and Text, no overlay; Q-10 both numbers, no strike; Q-11 desktop only; Q-13 one 1120px content width; Q-14 photo band, words below |
 
 | Question ID | Decision needed, choices and impact | Student answer | Status |
@@ -836,3 +884,18 @@ Read `my-docs/specs/plan.md` (Website part) and `my-docs/specs/spec.md`. The sav
 | Q-13 | /listing information row: 704 + 80 + 373 = 1157 but the widest content is 1120. Choices: one 1120px content width with a 667px text column / exact 704px column in a 1157px row. Impact: FR-049 widths. | One 1120px content width (chosen in chat) | answered |
 | Q-14 | Hero composition: the page model can only place sections and images with CSS, so parts cannot be painted over the photo. Choices: photo band with words below / no photo. Impact: FR-005 composition. | Photo band, words below (chosen in chat) | answered |
 | Q-15 | Scroll behaviors: the kit's page check (P05) forbids direct DOM access, so "See all reviews" cannot scroll to the Reviews section and the floating window cannot appear on scroll or scroll back to the card. Choices: drop the scroll behaviors (no floating window, "See all reviews" shows only) / keep the window always shown / stop and show the instructor. Impact: FR-034, FR-047, FR-048. | Drop the scroll behaviors (chosen in chat) | answered |
+| Q-16 | Rendered-page review of revision 3 (2026-12-13): the approved layout gives the host picture no size, so users-icon4.png renders at its natural size (a full-column portrait), and the Reservation card sits on its own row below the text column, so it is neither beside the text column nor beside it while scrolling, against the documents' "right column beside the text column … stays visible while scrolling within the information row". Choices: fix both in revision 4 (host picture 48px, card spanning the information rows in the 373px column, sticky) / fix only the host picture / leave revision 3 as approved. Impact: FR-033 host avatar size, FR-038 card placement. | Fix both in revision 4 (chosen in chat) | answered |
+| Q-17 | Stay-card geometry (2026-12-13): the Card part's type="default" is 303px wide from its Figma variant 238:2494, but four per row inside the 1120px content band gives 262px columns, so every card overflowed its column and covered its neighbour; page CSS may not override .ds-* widths. Choices: keep the 303px cards and centre a 1284px stay grid (four fixed 303px columns, 24px gaps) inside the 1440px frame / make the Card part fill its cell (separate Card plan plus the student's own ds:review) / three 303px cards per row. Impact: FR-010 grid geometry, the documented 1120px band on Home. | Keep 303px cards, widen Home's stay band (chosen in chat) | answered |
+| Q-18 | Photo clipping and hero layering (2026-12-13): the kit's page-CSS allowlist (scripts/lib/page-plan.mjs layoutProperties) rejects object-fit and z-index, so the requested "object-fit: cover" and explicit stacking cannot enter a page plan. Choices: clip with fixed-size containers, overflow hidden and width-filling top-anchored images, and order the hero layers by DOM order plus position (hero photo absolute bottom layer, search bar relative above it; the only overlapping pair on the site) / stop and show the instructor for a kit allowlist change. Impact: FR-005 hero composition, FR-031 photo frames. | Clip without object-fit (chosen in chat) | answered |
+| Q-19 | Revision 5 as approved used justify-self to centre the hero search bar in the hero cell; the kit's page-CSS allowlist (scripts/lib/page-plan.mjs layoutProperties) rejects justify-self, so the approved plan could not be generated. Correction in revision 6: the hero search section spans the whole hero cell as display:flex with justify-content and align-items center and position relative — the same centred overlay on top of the photo, using only allowed properties. No visual change, no student choice needed (kit rule). | Flex overlay in the hero cell (kit rule, revision 6) | answered |
+| Q-20 | Revision 7 wiring. Q-01, Q-02 and Q-03 left hero typing, the header actions and the card interactions out because the reviewed parts could not carry them. Navigation revision 3 and Card revisions 5 to 9 added exactly those props, and on 2026-12-14 the student asked for them to be wired. Choices: wire all five / wire only some / leave the pages as they are. Impact: FR-004, FR-007 to FR-009, FR-011, FR-012, FR-016, FR-030, FR-040. | Wire all five (student instruction) | answered |
+| Q-21 | The confirmation note's wording. `my-docs/inbox/Page2-Listing Detail.md` §4 says "Reservation requested — Wayan will confirm within 24 hours.", while the student's instruction of 2026-12-14 says "Reservation successful — Wayan will confirm within 24 hours." Choices: the instruction's wording / the document's wording. Impact: one line under the Reserve block on /listing. | Reservation successful — Wayan will confirm within 24 hours. (chosen in chat; the later instruction supersedes the inbox wording, and the difference is reported rather than merged silently) | answered |
+| Q-22 | The signed-in guest. The inbox document says the name becomes April with the initial A; the student's instruction says the name becomes ABC and the avatar becomes a users-icon picture from my-assets. Choices: ABC with users-icon7, a picture neither page uses yet / ABC with another users-icon / April with the initial A. Impact: the account cluster of both headers. | ABC with users-icon7 (chosen in chat) | answered |
+| Q-23 | Two /listing sentences said "in this prototype", and the student requires that no demo or prototype wording appears on screen. Choices: trim both to their factual half / replace them with new copy / leave them. Impact: the reviews note and the booking-conditions line. | Trim both, to "Showing 5 of 112 reviews." and "Free cancellation for 48 hours." (chosen in chat) | answered |
+| Q-24 | The header Drop Down's own text. The kit Dropdown renders an optional visible label and a trigger showing the chosen item or a placeholder, and page CSS cannot hide a label. Choices: no label with the placeholder Menu / a visible label Menu plus a placeholder / no placeholder at all. Impact: what the header shows once the menu is open. | No label, placeholder Menu, items Help, More and Information Centre (chosen in chat). Choosing an item only puts its label in the trigger; no navigation or other action is invented | answered |
+| Q-25 | stay-card-1's frame. Inside a clickable Tile it is 337px wide in a 303px column and shows a 1px frame, a raised background and a hover shadow, while the student requires all four cards to be pixel-identical frames with only card 1 clickable. Tile has no prop that removes them, a page may not pass className or style, and no Tile plan is possible: `component-plan.mjs` limits starter-spec to Text and Icon, reserves starter-fix for the instructor, and a figma plan needs a node Tile does not have in the student's file. Choices: Card revision 9's additive href, so the card itself is the link / keep the Tile and accept the frame / no wrapper and a separate Link item beside the card, which changes the grid and loses the card as the target. Impact: the first stay card's box and FR-011. | Card href, no Tile wrapper (chosen in chat; built as Card revision 9) | answered |
+| Q-26 | Where the Drop Down sits. Page CSS may style only root, sections and image ids, and only with layout properties, so a part can never be positioned inside its own section. Choices: its own section, absolutely positioned at the header's right edge 81px down with position relative added to the root, so it hangs over the photo grid and nothing moves when it opens or closes / a second row inside the header section, which pushes the whole page down while open / a section in its own grid row, which leaves a permanent 64px gap while closed. Impact: the menu's position and whether the layout shifts. | Its own absolutely positioned section (AI interpretation from the kit's page-CSS allowlist, surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
+| Q-27 | aria-expanded on the hamburger. Navigation's reviewed scope records menuOpen as a prop, and `page-flow.mjs` rejects any scoped prop passed as a binding, so no page can drive aria-expanded. Choices: leave menuOpen unbound and record that the hamburger reports false while the menu shows / drop onMenuToggle so the hamburger is not a button at all and the menu cannot be opened. Impact: one ARIA attribute on /listing. | Leave menuOpen unbound and record the deviation; widening Navigation's reviewed scope to allow it would need another student review (AI interpretation from the kit's scope rule, surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
+| Q-28 | The accessible names of the new controls. Navigation and Card each default their own label props (avatarLabel Account, menuLabel Menu, heartLabel Save this stay), and the Reserve block is named by its visible Reserve text. Choices: keep the parts' defaults and bind nothing / bind a label per page. Impact: what a screen reader announces; no visual effect. | Keep the parts' defaults, so no label prop is bound anywhere on either page (AI interpretation, surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
+| Q-29 | The reviews this plan depends on. Card is stale, so its page use is blocked until the student reviews revisions 5 to 9, and Navigation's scope covers type main only, so Home's type expanded hero bar is outside what the review covered. Choices: the student runs pnpm ds:review Card and pnpm ds:review Navigation including an expanded example, then the pages are wired / the hero bar stays presentational and Home loses FR-007 to FR-009 again. Impact: whether ai:check-page can pass at all. | The student runs both reviews; this plan is written for the scope they were asked to record, and until both records exist ai:check-page reports BLOCKED_CATALOG (recorded, and reported to the student as a blocker rather than worked around) | answered |
+| Q-30 | Revision 8 — the eleven `heartSaved` bindings. Card revision 10 removed the prop after both page checks blocked on it: `scripts/lib/catalog.mjs:328` gives every boolean prop finite options, `scripts/lib/review-stories.mjs:73` records finite props as review scope, and `scripts/lib/page-flow.mjs:35` rejects a scoped prop passed as a binding, so no page could ever drive `heartSaved`. Choices: A drop the eleven bindings and keep `onHeartToggle`, letting the part own the flag it now keeps, so the heart still fills and empties on a click and a reload still starts unsaved; B keep the bindings and leave both page checks permanently blocked; C stop and ask the instructor to change the kit rule. Impact: FR-012 and FR-040 stay met; what the page loses is the ability to read which stays are saved, which no documented copy needs. | A, chosen by the student, who also removed the two stale story props by hand and will run pnpm ds:review Card again before the page checks — Card's review record reads invalid while its scope names a prop that no longer exists, which is why the catalog now reports failed rather than stale | answered |

@@ -1,6 +1,8 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import { Navigation } from "./Navigation";
+import type { NavigationProps, NavigationSearchField } from "./Navigation";
 
 /* Browser zoom, OS display scaling and the missing SF Pro face shift hairlines
    and text heights, so these plays assert colors, weights, structure and
@@ -11,8 +13,9 @@ const styleOf = (element: Element | null) =>
 const NAVIGATION_FIGMA_URL =
   "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512";
 
-/* Nothing in this part is interactive, in any variant, so every play asserts
-   the same absence: Figma defines no button, link, field or focus stop. */
+/* These three stories pass no callback, so the part renders no button, link,
+   field or focus stop — Figma defines none, and every play asserts that
+   absence. The interactive stories at the end assert the opposite. */
 const INTERACTIVE = 'button, a[href], input, [tabindex]:not([tabindex="-1"])';
 
 const meta = {
@@ -190,5 +193,180 @@ export const ExpandedStaysNavigation: Story = {
     await expect(root.querySelector(".ds-navigation__pill")).toBeNull();
     await expect(root.querySelector(".ds-navigation__rule")).toBeNull();
     await expect(root.querySelectorAll(INTERACTIVE)).toHaveLength(0);
+  },
+};
+
+/* ── Revision 3: the interactive stories. The part stores nothing, so each
+   harness holds the search text the way a page does — without it a field would
+   have nowhere to put what the guest types. ── */
+
+function PillHarness({ onSearchChange, ...rest }: NavigationProps) {
+  const [text, setText] = useState({
+    destination: rest.anywhereLabel ?? "",
+    dates: rest.anyWeekLabel ?? "",
+    guests: rest.addGuestsLabel ?? "",
+  });
+  const change = (field: NavigationSearchField, value: string) => {
+    if (field === "destination" || field === "dates" || field === "guests") {
+      setText((previous) => ({ ...previous, [field]: value }));
+    }
+    onSearchChange?.(field, value);
+  };
+  return (
+    <Navigation
+      {...rest}
+      anywhereLabel={text.destination}
+      anyWeekLabel={text.dates}
+      addGuestsLabel={text.guests}
+      onSearchChange={change}
+    />
+  );
+}
+
+function CellsHarness({ onSearchChange, fields = [], ...rest }: NavigationProps) {
+  const [values, setValues] = useState<string[]>(() => fields.map((cell) => cell.value));
+  const change = (field: NavigationSearchField, value: string) => {
+    const index = fields.findIndex((cell) => cell.field === field);
+    if (index >= 0) {
+      setValues((previous) =>
+        previous.map((cell, position) => (position === index ? value : cell)),
+      );
+    }
+    onSearchChange?.(field, value);
+  };
+  return (
+    <Navigation
+      {...rest}
+      fields={fields.map((cell, index) => ({ ...cell, value: values[index] ?? cell.value }))}
+      onSearchChange={change}
+    />
+  );
+}
+
+/**
+ * Figma 2405:2513 with every callback a page can pass: the pill's three labels
+ * are real text fields, the hamburger and the avatar are real buttons, and the
+ * part still renders no menu of its own — the page composes the Drop Down, and
+ * `menuOpen` only reports whether it is showing.
+ */
+export const MainNavigationInteractive: Story = {
+  parameters: { layout: "fullscreen" },
+  args: {
+    onSearchChange: fn(),
+    onAvatarClick: fn(),
+    onMenuToggle: fn(),
+    menuOpen: true,
+  },
+  render: (args) => <PillHarness {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByTestId("ds-navigation");
+    const cells = root.querySelectorAll(".ds-navigation__input");
+    const menu = root.querySelector(".ds-navigation__menu");
+    const avatar = root.querySelector(".ds-navigation__avatar-slot");
+
+    /* The three pill labels became fields and kept the text the page passes. */
+    await expect(cells).toHaveLength(3);
+    await expect(cells[0]).toHaveValue("Anywhere");
+    await expect(cells[2]).toHaveValue("Add guests");
+
+    /* The reviewed typography and colors survive the element change. */
+    await expect(styleOf(cells[0] ?? null)?.fontSize).toBe("13px");
+    await expect(styleOf(cells[0] ?? null)?.fontWeight).toBe("600");
+    await expect(styleOf(cells[0] ?? null)?.color).toBe("rgb(34, 34, 34)");
+    await expect(styleOf(cells[2] ?? null)?.fontWeight).toBe("400");
+    await expect(styleOf(cells[2] ?? null)?.color).toBe("rgb(94, 94, 94)");
+    await expect(styleOf(cells[0] ?? null)?.borderTopWidth).toBe("0px");
+    await expect(styleOf(cells[0] ?? null)?.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+
+    /* Tab follows the visual order: three fields, then the two buttons. */
+    await userEvent.tab();
+    await expect(cells[0]).toHaveFocus();
+    await userEvent.tab();
+    await expect(cells[1]).toHaveFocus();
+    await userEvent.tab();
+    await expect(cells[2]).toHaveFocus();
+    await userEvent.tab();
+    await expect(menu).toHaveFocus();
+    await userEvent.tab();
+    await expect(avatar).toHaveFocus();
+
+    /* Typing reports the field id and the new text, and the text really moves. */
+    await userEvent.clear(cells[0] as HTMLInputElement);
+    await userEvent.type(cells[0] as HTMLInputElement, "Ubud");
+    await expect(cells[0]).toHaveValue("Ubud");
+    await expect(args.onSearchChange).toHaveBeenCalledWith("destination", "Ubud");
+    await userEvent.clear(cells[1] as HTMLInputElement);
+    await expect(args.onSearchChange).toHaveBeenCalledWith("dates", "");
+    await userEvent.clear(cells[2] as HTMLInputElement);
+    await userEvent.type(cells[2] as HTMLInputElement, "6 guests");
+    await expect(args.onSearchChange).toHaveBeenCalledWith("guests", "6 guests");
+
+    /* The two buttons are named without rendering the name, and fire once. */
+    await expect(menu?.tagName).toBe("BUTTON");
+    await expect(menu?.getAttribute("aria-label")).toBe("Menu");
+    await expect(menu?.getAttribute("aria-expanded")).toBe("true");
+    await expect(avatar?.tagName).toBe("BUTTON");
+    await expect(avatar?.getAttribute("aria-label")).toBe("Account");
+    await expect(styleOf(menu)?.cursor).toBe("pointer");
+    await expect(styleOf(menu)?.borderTopWidth).toBe("0px");
+    /* The hamburger's strokes stay the text color a button would not inherit. */
+    await expect(styleOf(root.querySelector(".ds-navigation__menu .ds-navigation__stroke"))?.stroke).toBe(
+      "rgb(34, 34, 34)",
+    );
+    await userEvent.click(menu as HTMLButtonElement);
+    await expect(args.onMenuToggle).toHaveBeenCalledTimes(1);
+    await userEvent.click(avatar as HTMLButtonElement);
+    await expect(args.onAvatarClick).toHaveBeenCalledTimes(1);
+
+    /* This part renders no menu: no list of items exists inside the bar. */
+    await expect(root.querySelector('[role="menu"], [role="listbox"], li')).toBeNull();
+  },
+};
+
+/**
+ * Figma 2405:2528 with typed cells. Each cell names its own field id here, so
+ * the play proves the explicit id path; the Main story proves the positional
+ * one. The hamburger and the avatar are Main-only, so this variant has no
+ * button at all.
+ */
+export const ExpandedNavigationInteractive: Story = {
+  args: {
+    type: "expanded",
+    fields: [
+      { label: "Where", value: "Search destinations", field: "destination" },
+      { label: "Check-in", value: "Add dates", field: "checkin" },
+      { label: "Check-out", value: "Add dates", field: "checkout" },
+      { label: "Who", value: "Add guests", field: "guests" },
+    ],
+    onSearchChange: fn(),
+  },
+  render: (args) => <CellsHarness {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByTestId("ds-navigation");
+    const cells = root.querySelectorAll(".ds-navigation__input");
+
+    await expect(cells).toHaveLength(4);
+    await expect(cells[0]).toHaveValue("Search destinations");
+    await expect(cells[0]?.getAttribute("aria-label")).toBe("Where");
+
+    /* The reviewed cell typography and color survive the element change. */
+    await expect(styleOf(cells[0] ?? null)?.fontSize).toBe("14px");
+    await expect(styleOf(cells[0] ?? null)?.fontWeight).toBe("400");
+    await expect(styleOf(cells[0] ?? null)?.color).toBe("rgb(113, 113, 113)");
+    await expect(styleOf(root.querySelector(".ds-navigation__cell-label"))?.fontSize).toBe("12px");
+
+    await userEvent.clear(cells[1] as HTMLInputElement);
+    await userEvent.type(cells[1] as HTMLInputElement, "Dec 18");
+    await expect(cells[1]).toHaveValue("Dec 18");
+    await expect(args.onSearchChange).toHaveBeenCalledWith("checkin", "Dec 18");
+    await userEvent.clear(cells[3] as HTMLInputElement);
+    await userEvent.type(cells[3] as HTMLInputElement, "6 guests");
+    await expect(args.onSearchChange).toHaveBeenCalledWith("guests", "6 guests");
+
+    /* No button in this variant: the login cluster is Main-only. */
+    await expect(root.querySelectorAll("button")).toHaveLength(0);
+    await expect(root.querySelector(".ds-navigation__login")).toBeNull();
   },
 };

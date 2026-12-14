@@ -391,3 +391,69 @@
   font-weight: var(--font-weight-type-body-copy-16pt-semibold);
   letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
 }
+
+/* ── Revision 5: the Default Card's heart as a real toggle, rendered only when
+   the consumer passes onHeartToggle. The button takes over the absolute box
+   .ds-card__heart already defines, so no rule above changes and the reset only
+   strips the UA chrome; color inherits so the unsaved path keeps the text color
+   it had as a plain SVG. The saved fill overrides the SVG's own 0.3 attribute
+   from CSS, which outranks a presentation attribute, so the source markup stays
+   intact and the stroke, size and position are the reviewed ones. Focus keeps
+   the browser's own outline: this set declares no focus state. ── */
+
+.ds-card__heart-toggle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ds-card__heart-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-card__heart--saved path {
+  fill: var(--color-primary);
+  fill-opacity: 1;
+}
+
+/* ── Revision 6, corrected in revision 7: the Reserve block as a real button,
+   rendered only when the consumer passes onReserveClick. The reviewed
+   .ds-card__reserve rule keeps supplying the place in the flow, the gradient,
+   the padding, the radius, the typography and the label color, so this reset
+   strips only what a button adds on top. Nothing here may declare a property
+   the reviewed rule beside it already sets: at equal specificity the later rule
+   wins, and revision 6 lost the block's 19px top margin exactly that way. Font
+   and color stay out for the same reason, and because the reviewed rule already
+   binds the 16pt-regular tokens and --color-on-primary to this element. Only
+   the border width is reset, never the border shorthand: the Tailwind preflight
+   this kit imports gives every element `border: 0 solid`, so a shorthand here
+   would flip the button's border-style from the solid the static block computes
+   to none. Box-sizing and width are declared together, so the block stays the
+   325 it is as a stretched flex item instead of adding its padding on top.
+   Focus keeps the browser's own outline: this set declares no focus state. ── */
+
+.ds-card__reserve-button {
+  box-sizing: border-box;
+  width: 100%;
+  border-width: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* ── Revision 9: a Default Card given an href renders its root as an <a>
+   carrying the very same classes, so the box is identical by construction and
+   nothing above needs cancelling. The underline is the only UA default that
+   shows: .ds-card--default already sets the text color, .ds-card already sets
+   display: flex, and a link's pointer cursor is what it should have. The
+   keyboard ring needs no new rule — .ds-card:focus-visible at the top of this
+   file already draws the primary outline on whatever the root element is. ── */
+
+.ds-card--link {
+  text-decoration: none;
+}

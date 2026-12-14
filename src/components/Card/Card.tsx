@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useState } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 import "./Card.css";
 
 /** Figma `Card type`. Only the Default Card is implemented; the other five types
@@ -31,6 +31,22 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   imageSrc?: string;
   /** Alternative text for `imageSrc`. Empty means the photo is decorative. */
   imageAlt?: string;
+  /**
+   * Makes the whole Default Card one real link to this address. `type="default"`
+   * only. Do not pass it together with `onHeartToggle`, which would nest a
+   * button inside an anchor.
+   */
+  href?: string;
+  /**
+   * Makes the heart a real button that toggles its own filled look and reports
+   * each click. `type="default"` only, the one variant Figma draws a heart in.
+   * The saved flag starts unsaved on every mount, so a reload clears it, and it
+   * lives in the part: a consumer that must not combine this with `href`, which
+   * would nest a button inside an anchor.
+   */
+  onHeartToggle?: () => void;
+  /** Accessible name of the heart button. It is never rendered. */
+  heartLabel?: string;
   /** Figma 238:2397 — the struck-through original price. */
   priceOriginal?: string;
   /** Figma 238:2408 — the review count beside the rating. */
@@ -49,6 +65,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   guests?: string;
   /** Figma I238:2418;72:1397 — the Reserve block label. */
   reserveLabel?: string;
+  /**
+   * Makes the Reserve block a real button and reports its clicks.
+   * `type="reservation"` only. The part holds nothing — the consumer decides
+   * what a click means and passes the resulting copy back through `note`.
+   */
+  onReserveClick?: () => void;
   /** Figma 238:2385 — the centred note under the Reserve block. */
   note?: string;
   /** Figma 238:2386 to 238:2394 — the fee rows. */
@@ -72,6 +94,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     rating,
     imageSrc,
     imageAlt = "",
+    href,
+    onHeartToggle,
+    heartLabel = "Save this stay",
     priceOriginal,
     reviewCount,
     checkInLabel,
@@ -81,6 +106,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     guestsLabel,
     guests,
     reserveLabel,
+    onReserveClick,
     note,
     lineItems = [],
     totalLabel,
@@ -89,6 +115,11 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   },
   ref,
 ) {
+  /* The heart's saved flag lives here rather than in the consumer: it starts
+     unsaved on every mount, so a reload clears it, and each click flips it.
+     Declared before any branch returns, so all four variants call it alike. */
+  const [heartSaved, setHeartSaved] = useState(false);
+
   const classes = ["ds-card", type && `ds-card--${type}`, className]
     .filter(Boolean)
     .join(" ");
@@ -186,9 +217,19 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
         </div>
 
-        <div className="ds-card__reserve">
-          <span>{reserveLabel}</span>
-        </div>
+        {onReserveClick ? (
+          <button
+            type="button"
+            className="ds-card__reserve ds-card__reserve-button"
+            onClick={onReserveClick}
+          >
+            <span>{reserveLabel}</span>
+          </button>
+        ) : (
+          <div className="ds-card__reserve">
+            <span>{reserveLabel}</span>
+          </div>
+        )}
 
         {note ? <p className="ds-card__note">{note}</p> : null}
 
@@ -252,28 +293,53 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   }
 
   if (type === "default") {
-    return (
-      <div ref={ref} className={classes} data-testid="ds-card" {...rest}>
+    const heartClasses = ["ds-card__heart", heartSaved && "ds-card__heart--saved"]
+      .filter(Boolean)
+      .join(" ");
+
+    /* Figma asset 584f1590 (24×24). The unsaved look keeps the source's own 30
+       percent attribute; the saved state overrides it from CSS, which outranks
+       a presentation attribute, so this markup is the same in both states. */
+    const heartIcon = (className: string) => (
+      <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M7 3C4.239 3 2 5.216 2 7.95C2 10.157 2.875 15.395 11.488 20.69C11.6423 20.7839 11.8194 20.8335 12 20.8335C12.1806 20.8335 12.3577 20.7839 12.512 20.69C21.125 15.395 22 10.157 22 7.95C22 5.216 19.761 3 17 3C14.239 3 12 6 12 6C12 6 9.761 3 7 3Z"
+          fill="currentColor"
+          fillOpacity="0.3"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+
+    /* One body, two roots: with `href` the card itself is the link, so it keeps
+       the same classes and the same box and no wrapper is involved. CardProps
+       still extends HTMLAttributes<HTMLDivElement>, so the anchor branch widens
+       its ref and native attributes the way Tile's own <a> branch does. */
+    const body = (
+      <>
         <div className="ds-card__media">
           {imageSrc ? (
             <img className="ds-card__photo" src={imageSrc} alt={imageAlt} />
           ) : null}
 
-          <svg
-            className="ds-card__heart"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M7 3C4.239 3 2 5.216 2 7.95C2 10.157 2.875 15.395 11.488 20.69C11.6423 20.7839 11.8194 20.8335 12 20.8335C12.1806 20.8335 12.3577 20.7839 12.512 20.69C21.125 15.395 22 10.157 22 7.95C22 5.216 19.761 3 17 3C14.239 3 12 6 12 6C12 6 9.761 3 7 3Z"
-              fill="currentColor"
-              fillOpacity="0.3"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {onHeartToggle ? (
+            <button
+              type="button"
+              className={`${heartClasses} ds-card__heart-toggle`}
+              aria-pressed={heartSaved}
+              aria-label={heartLabel}
+              onClick={() => {
+                setHeartSaved((previous) => !previous);
+                onHeartToggle?.();
+              }}
+            >
+              {heartIcon("ds-card__heart-icon")}
+            </button>
+          ) : (
+            heartIcon(heartClasses)
+          )}
 
           <svg
             className="ds-card__dots"
@@ -326,6 +392,22 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
             </div>
           ) : null}
         </div>
+      </>
+    );
+
+    return href ? (
+      <a
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={href}
+        className={`${classes} ds-card--link`}
+        data-testid="ds-card"
+        {...(rest as HTMLAttributes<HTMLElement>)}
+      >
+        {body}
+      </a>
+    ) : (
+      <div ref={ref} className={classes} data-testid="ds-card" {...rest}>
+        {body}
       </div>
     );
   }

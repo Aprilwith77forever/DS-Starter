@@ -285,3 +285,31 @@
   color: var(--color-border-strong);
   white-space: nowrap;
 }
+
+/* ── Revision 3: real fields and buttons, rendered only when the consumer
+   passes the matching callback. Each rule only strips the UA chrome from an
+   element that keeps the class it replaces, so every rule above is untouched:
+   the label classes still supply the fonts and colors, the box classes still
+   supply the sizes. Font and color are deliberately not redeclared on the
+   field, because an appended shorthand would outrank the reviewed label rules
+   it sits beside. On the button, `color: inherit` is what keeps the hamburger's
+   `currentColor` strokes at the text color instead of the UA button color. The
+   focus indicator stays the browser's own outline: Figma declares no focus
+   state for this set, so no ring is drawn here. ── */
+
+.ds-navigation__input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ds-navigation__button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

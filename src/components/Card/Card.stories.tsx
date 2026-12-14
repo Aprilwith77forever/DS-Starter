@@ -2,8 +2,10 @@
    Figma: Card (0:5400)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
+import { useState } from "react";
 import { Card } from "./Card";
+import type { CardProps } from "./Card";
 
 /* Browser zoom and OS display scaling snap hairlines to whole device pixels, so a
    computed 1px border can come back as 0.666667px at 150 percent zoom and Ctrl+0
@@ -236,5 +238,418 @@ export const ReservationCard: Story = {
     await expect(
       card.querySelectorAll('a[href], input, [tabindex]:not([tabindex="-1"])'),
     ).toHaveLength(0);
+  },
+};
+
+/* ── Revision 5, uncontrolled in revision 10: the heart as a real toggle. Both
+   heart stories reuse the Default Card's Figma sample copy, so the only
+   difference from DefaultCard is the heart itself — and DefaultCard stays
+   byte-identical, because it passes no callback and so still renders the plain
+   SVG. The part now owns the saved flag, so the filled look is reached the only
+   way a consumer can reach it: by clicking. ── */
+
+const HEART_CARD_ARGS = {
+  type: "default" as const,
+  title: "Groveland, California",
+  metaLines: ["Yosemite National Park", "Oct 23 - 28"],
+  price: "$289",
+  priceUnit: "night",
+  rating: "4.91",
+  children: undefined,
+};
+
+/* Preview-only background, as in the stories above: the card root is transparent
+   in Figma, so the canvas is Shade 01. This never moves into Card.css. */
+const CANVAS_BACKGROUNDS = {
+  default: "figma-canvas",
+  values: [{ name: "figma-canvas", value: "#FFFFFF" }],
+};
+
+const HEART_PARAMETERS = {
+  design: { type: "figma", url: CARD_FIGMA_URL },
+  backgrounds: CANVAS_BACKGROUNDS,
+};
+
+/** Figma 238:2494 with `onHeartToggle` — the heart as a real button, toggling
+    both ways and reporting every click. */
+export const DefaultCardHeartToggle: Story = {
+  args: { ...HEART_CARD_ARGS, onHeartToggle: fn() },
+  parameters: HEART_PARAMETERS,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const view = canvasElement.ownerDocument.defaultView;
+    const card = canvas.getByTestId("ds-card");
+    const heart = card.querySelector(".ds-card__heart");
+    const path = card.querySelector(".ds-card__heart path");
+
+    /* A real button, named without rendering the name, reporting its state. */
+    await expect(heart?.tagName).toBe("BUTTON");
+    await expect(heart?.getAttribute("aria-label")).toBe("Save this stay");
+    await expect(heart?.getAttribute("aria-pressed")).toBe("false");
+
+    /* The reviewed geometry: the same 24 box, 16 from the media's top and right. */
+    const heartStyles = heart ? view?.getComputedStyle(heart) : undefined;
+    await expect(nearPx(heartStyles?.width, 24)).toBe(true);
+    await expect(nearPx(heartStyles?.height, 24)).toBe(true);
+    await expect(nearPx(heartStyles?.top, 16)).toBe(true);
+    await expect(nearPx(heartStyles?.right, 16)).toBe(true);
+    await expect(heartStyles?.borderTopWidth).toBe("0px");
+    await expect(heartStyles?.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(heartStyles?.cursor).toBe("pointer");
+
+    /* Unsaved: the source's own #222222 at 30 percent, with its 2px white stroke. */
+    const pathStyles = path ? view?.getComputedStyle(path) : undefined;
+    await expect(pathStyles?.fill).toBe("rgb(34, 34, 34)");
+    await expect(pathStyles?.fillOpacity).toBe("0.3");
+    await expect(pathStyles?.stroke).toBe("rgb(255, 255, 255)");
+    await expect(nearPx(pathStyles?.strokeWidth, 2)).toBe(true);
+
+    /* Nothing else in the card moved: the dots, the star and the text remain. */
+    await expect(card.querySelectorAll(".ds-card__dots circle")).toHaveLength(5);
+    await expect(card.querySelector(".ds-card__star svg path")).not.toBeNull();
+    await expect(card).toHaveTextContent("$289 night");
+
+    /* The keyboard reaches the heart, and focus is visible inside the media
+       block even though that block clips its own contents. */
+    await userEvent.tab();
+    await expect(heart).toHaveFocus();
+    await expect(view?.getComputedStyle(heart as Element).outlineStyle).not.toBe("none");
+
+    /* One click fills it and reports once; the part owns the flag now. */
+    await userEvent.click(heart as HTMLButtonElement);
+    await expect(args.onHeartToggle).toHaveBeenCalledTimes(1);
+    await expect(heart?.getAttribute("aria-pressed")).toBe("true");
+    await expect(heart?.classList.contains("ds-card__heart--saved")).toBe(true);
+    const savedStyles = path ? view?.getComputedStyle(path) : undefined;
+    await expect(savedStyles?.fill).toBe("rgb(255, 56, 92)");
+    await expect(savedStyles?.fillOpacity).toBe("1");
+    await expect(savedStyles?.stroke).toBe("rgb(255, 255, 255)");
+
+    /* A second click empties it again, and reports again. */
+    await userEvent.click(heart as HTMLButtonElement);
+    await expect(args.onHeartToggle).toHaveBeenCalledTimes(2);
+    await expect(heart?.getAttribute("aria-pressed")).toBe("false");
+    await expect(heart?.classList.contains("ds-card__heart--saved")).toBe(false);
+    const emptiedStyles = path ? view?.getComputedStyle(path) : undefined;
+    await expect(emptiedStyles?.fill).toBe("rgb(34, 34, 34)");
+    await expect(emptiedStyles?.fillOpacity).toBe("0.3");
+  },
+};
+
+/** Figma 238:2494 after one click — the filled heart, in the primary color. */
+export const DefaultCardHeartSaved: Story = {
+  args: { ...HEART_CARD_ARGS, onHeartToggle: fn() },
+  parameters: HEART_PARAMETERS,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const view = canvasElement.ownerDocument.defaultView;
+    const card = canvas.getByTestId("ds-card");
+    const heart = card.querySelector(".ds-card__heart");
+    const path = card.querySelector(".ds-card__heart path");
+
+    /* A fresh render starts unsaved, which is what a reloaded page shows. */
+    await expect(heart?.classList.contains("ds-card__heart--saved")).toBe(false);
+    await expect(heart?.getAttribute("aria-pressed")).toBe("false");
+
+    /* The saved look is reached the only way a consumer can reach it. */
+    await userEvent.click(heart as HTMLButtonElement);
+    await expect(args.onHeartToggle).toHaveBeenCalledTimes(1);
+    await expect(heart?.classList.contains("ds-card__heart--saved")).toBe(true);
+    await expect(heart?.getAttribute("aria-pressed")).toBe("true");
+
+    /* Filled with #FF385C at full opacity; the stroke and the box are unchanged. */
+    const pathStyles = path ? view?.getComputedStyle(path) : undefined;
+    await expect(pathStyles?.fill).toBe("rgb(255, 56, 92)");
+    await expect(pathStyles?.fillOpacity).toBe("1");
+    await expect(pathStyles?.stroke).toBe("rgb(255, 255, 255)");
+    await expect(nearPx(pathStyles?.strokeWidth, 2)).toBe(true);
+    const heartStyles = heart ? view?.getComputedStyle(heart) : undefined;
+    await expect(nearPx(heartStyles?.width, 24)).toBe(true);
+    await expect(nearPx(heartStyles?.top, 16)).toBe(true);
+    await expect(nearPx(heartStyles?.right, 16)).toBe(true);
+
+    /* The verbatim path of Figma asset 584f1590 is still the one being drawn. */
+    await expect(path?.getAttribute("d")?.startsWith("M7 3C4.239 3 2 5.216 2 7.95")).toBe(true);
+  },
+};
+
+/**
+ * The heart props belong to the Default Card alone: Figma draws no heart in the
+ * Sleep or the Reservation variant, so neither renders one and neither gains a
+ * button, even when the callback is passed.
+ */
+export const HeartlessVariants: Story = {
+  parameters: { backgrounds: CANVAS_BACKGROUNDS },
+  render: () => (
+    <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+      <Card
+        type="sleep"
+        title="Bedroom 2"
+        metaLines={["2 single beds"]}
+        onHeartToggle={fn()}
+      />
+      <Card
+        type="reservation"
+        price="$440"
+        priceUnit="night"
+        reserveLabel="Reserve"
+        onHeartToggle={fn()}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByTestId("ds-card")).toHaveLength(2);
+    await expect(canvasElement.querySelectorAll(".ds-card__heart")).toHaveLength(0);
+    await expect(canvasElement.querySelectorAll("button")).toHaveLength(0);
+    await expect(
+      canvasElement.querySelectorAll('a[href], input, [tabindex]:not([tabindex="-1"])'),
+    ).toHaveLength(0);
+  },
+};
+
+/* ── Revision 6: the Reserve block as a real button. The part holds nothing, so
+   this harness holds the reserved flag the way a page does and passes the copy
+   the student's document defines through the existing `note` prop: the note is
+   the only thing that swaps, and a reload starts over because no state lives
+   here. `ReservationCard` above passes no callback and stays byte-identical. ── */
+
+const RESERVE_NOTE = "You won’t be charged yet";
+const RESERVE_CONFIRMED = "Reservation requested — Wayan will confirm within 24 hours.";
+
+const RESERVE_CARD_ARGS = {
+  type: "reservation" as const,
+  priceOriginal: "$500",
+  price: "$440",
+  priceUnit: "night",
+  rating: "4.99",
+  reviewCount: "337 reviews",
+  checkInLabel: "CHECK-IN",
+  checkIn: "2/6/2023",
+  checkOutLabel: "CHECKOUT",
+  checkOut: "2/11/2023",
+  guestsLabel: "GUESTS",
+  guests: "1 guest",
+  reserveLabel: "Reserve",
+  lineItems: [
+    { label: "500 x 5 nights", amount: "$2,500" },
+    { label: "Long stay discount", amount: "-$300", tone: "success" as const },
+    { label: "Cleaning fee", amount: "$200" },
+    { label: "Service fee", amount: "$0" },
+  ],
+  totalLabel: "Total before taxes",
+  total: "$2,400",
+  children: undefined,
+};
+
+/* The reference card on the left is the reviewed non-interactive block; the
+   interactive one sits beside it, so the play compares the two live instead of
+   repeating numbers that could drift on both sides at once. */
+function ReserveHarness({ onReserveClick, ...rest }: CardProps) {
+  const [reserved, setReserved] = useState(false);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+      <Card {...rest} note={RESERVE_NOTE} />
+      <Card
+        {...rest}
+        note={reserved ? RESERVE_CONFIRMED : RESERVE_NOTE}
+        onReserveClick={() => {
+          setReserved(true);
+          onReserveClick?.();
+        }}
+      />
+    </div>
+  );
+}
+
+/** Figma 238:2383 with `onReserveClick` — the Reserve block as a real button. */
+export const ReservationCardReserve: Story = {
+  args: { ...RESERVE_CARD_ARGS, onReserveClick: fn() },
+  parameters: {
+    design: { type: "figma", url: RESERVATION_FIGMA_URL },
+    backgrounds: CANVAS_BACKGROUNDS,
+  },
+  render: (args) => <ReserveHarness {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const view = canvasElement.ownerDocument.defaultView;
+    const cards = canvas.getAllByTestId("ds-card");
+    await expect(cards).toHaveLength(2);
+    const reference = cards[0] as HTMLElement;
+    const interactive = cards[1] as HTMLElement;
+    const staticBlock = reference.querySelector(".ds-card__reserve");
+    const reserve = interactive.querySelector(".ds-card__reserve");
+
+    /* Both halves of the additive contract: no callback, no button, today's DOM. */
+    await expect(staticBlock?.tagName).toBe("DIV");
+    await expect(reference.querySelectorAll("button")).toHaveLength(0);
+    await expect(reserve?.tagName).toBe("BUTTON");
+    await expect(reserve?.getAttribute("type")).toBe("button");
+    await expect(reserve?.textContent).toBe("Reserve");
+
+    /* The button's box is the static block's box, read live from both. */
+    const staticStyles = view?.getComputedStyle(staticBlock as Element);
+    const buttonStyles = view?.getComputedStyle(reserve as Element);
+    const SHARED_PROPERTIES = [
+      "width",
+      "height",
+      "paddingTop",
+      "paddingRight",
+      "paddingBottom",
+      "paddingLeft",
+      "marginTop",
+      "marginRight",
+      "marginBottom",
+      "marginLeft",
+      "borderTopLeftRadius",
+      "borderTopWidth",
+      "borderTopStyle",
+      "backgroundImage",
+      "backgroundColor",
+      "color",
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "letterSpacing",
+      "lineHeight",
+      "display",
+      "alignItems",
+      "justifyContent",
+    ] as const;
+    for (const property of SHARED_PROPERTIES) {
+      await expect(buttonStyles?.[property]).toBe(staticStyles?.[property]);
+    }
+
+    /* And it sits in the same place inside its own card — the assertion that
+       would have caught revision 6's lost 19px top margin. */
+    const offsetFrom = (block: Element | null, card: HTMLElement) => ({
+      top: (block?.getBoundingClientRect().top ?? 0) - card.getBoundingClientRect().top,
+      left: (block?.getBoundingClientRect().left ?? 0) - card.getBoundingClientRect().left,
+    });
+    const staticOffset = offsetFrom(staticBlock, reference);
+    const buttonOffset = offsetFrom(reserve, interactive);
+    await expect(Math.abs(buttonOffset.top - staticOffset.top) <= 0.5).toBe(true);
+    await expect(Math.abs(buttonOffset.left - staticOffset.left) <= 0.5).toBe(true);
+
+    /* The reviewed absolutes the tokens guarantee, on the interactive block. */
+    await expect(buttonStyles?.backgroundImage.startsWith("url(")).toBe(true);
+    await expect(nearPx(buttonStyles?.width, 325)).toBe(true);
+    await expect(nearPx(buttonStyles?.borderTopLeftRadius, 8)).toBe(true);
+    await expect(nearPx(buttonStyles?.paddingTop, 16)).toBe(true);
+    await expect(nearPx(buttonStyles?.paddingLeft, 24)).toBe(true);
+    await expect(buttonStyles?.borderTopWidth).toBe("0px");
+    await expect(buttonStyles?.color).toBe("rgb(255, 255, 255)");
+    await expect(buttonStyles?.fontSize).toBe("16px");
+    await expect(buttonStyles?.fontWeight).toBe("400");
+    await expect(buttonStyles?.cursor).toBe("pointer");
+
+    /* Before the click: the documented note, in both cards. */
+    await expect(interactive).toHaveTextContent(RESERVE_NOTE);
+    await expect(reference).toHaveTextContent(RESERVE_NOTE);
+
+    /* The keyboard reaches it and focus is visible. */
+    await userEvent.tab();
+    await expect(reserve).toHaveFocus();
+    await expect(view?.getComputedStyle(reserve as Element).outlineStyle).not.toBe("none");
+
+    /* One click, one call — and the note is the only thing that swaps. */
+    await userEvent.click(reserve as HTMLButtonElement);
+    await expect(args.onReserveClick).toHaveBeenCalledTimes(1);
+    await expect(interactive).toHaveTextContent(RESERVE_CONFIRMED);
+    await expect(interactive).not.toHaveTextContent(RESERVE_NOTE);
+    await expect(interactive).toHaveTextContent("$500");
+    await expect(interactive).toHaveTextContent("$440");
+    await expect(interactive).toHaveTextContent("Total before taxes");
+    await expect(interactive).toHaveTextContent("$2,400");
+    await expect(interactive.querySelectorAll(".ds-card__line")).toHaveLength(4);
+    await expect(interactive.querySelector(".ds-card__divider line")).not.toBeNull();
+
+    /* The reference card never confirmed, and never gained a button. */
+    await expect(reference).toHaveTextContent(RESERVE_NOTE);
+    await expect(reference).not.toHaveTextContent(RESERVE_CONFIRMED);
+    await expect(reference.querySelectorAll("button")).toHaveLength(0);
+  },
+};
+
+/**
+ * Figma 238:2494 with `href` — the Default Card as one real link, beside the
+ * same card unlinked. The linked card is the grid item itself rather than a card
+ * inside a wrapper, so the two must compute to the same box: the comparison is
+ * live, property by property, instead of a restated number.
+ */
+export const DefaultCardLink: Story = {
+  args: { ...HEART_CARD_ARGS, href: "/listing" },
+  parameters: HEART_PARAMETERS,
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+      <Card {...HEART_CARD_ARGS} />
+      <Card {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const view = canvasElement.ownerDocument.defaultView;
+    const cards = canvas.getAllByTestId("ds-card");
+    await expect(cards).toHaveLength(2);
+    const plain = cards[0] as HTMLElement;
+    const linked = cards[1] as HTMLElement;
+
+    /* One is the reviewed div, the other a real link to the listing. */
+    await expect(plain.tagName).toBe("DIV");
+    await expect(linked.tagName).toBe("A");
+    await expect(linked.getAttribute("href")).toBe("/listing");
+    await expect(linked.classList.contains("ds-card--link")).toBe(true);
+
+    /* Same box, same surface, same type — read from both, not from the plan. */
+    const plainStyles = view?.getComputedStyle(plain);
+    const linkedStyles = view?.getComputedStyle(linked);
+    const SHARED_PROPERTIES = [
+      "width",
+      "height",
+      "position",
+      "display",
+      "flexDirection",
+      "gap",
+      "paddingTop",
+      "paddingRight",
+      "paddingBottom",
+      "paddingLeft",
+      "marginTop",
+      "borderTopWidth",
+      "borderTopStyle",
+      "borderTopLeftRadius",
+      "backgroundColor",
+      "backgroundImage",
+      "boxShadow",
+      "color",
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "letterSpacing",
+      "lineHeight",
+      "textDecorationLine",
+    ] as const;
+    for (const property of SHARED_PROPERTIES) {
+      await expect(linkedStyles?.[property]).toBe(plainStyles?.[property]);
+    }
+
+    /* The reviewed 303 width, and the one intended difference: a link points. */
+    await expect(nearPx(linkedStyles?.width, 303)).toBe(true);
+    await expect(nearPx(plainStyles?.width, 303)).toBe(true);
+    await expect(plainStyles?.cursor).toBe("auto");
+    await expect(linkedStyles?.cursor).toBe("pointer");
+
+    /* The card's contents are unchanged, and nothing interactive is nested in
+       the anchor: with no onHeartToggle the heart stays a plain SVG. */
+    await expect(linked).toHaveTextContent("Groveland, California");
+    await expect(linked).toHaveTextContent("$289 night");
+    await expect(linked.querySelector(".ds-card__heart")?.tagName).toBe("svg");
+    await expect(linked.querySelectorAll("button")).toHaveLength(0);
+
+    /* Tab reaches the linked card and the kit's own ring shows on it. */
+    await userEvent.tab();
+    await expect(linked).toHaveFocus();
+    await expect(view?.getComputedStyle(linked).outlineStyle).toBe("solid");
+    await expect(view?.getComputedStyle(linked).outlineColor).toBe("rgb(255, 56, 92)");
   },
 };
