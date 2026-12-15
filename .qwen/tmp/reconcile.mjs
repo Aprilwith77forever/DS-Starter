@@ -1,0 +1,10 @@
+import { readPagePlan, pageCss } from "../../scripts/lib/page-plan.mjs";
+import { writeFileSync } from "node:fs";
+const root = process.cwd();
+const plan = readPagePlan(root, "docs/plans/pages/AirbnbBoutiqueStays.md");
+const page = plan.spec.pages.find((p) => p.name === "ListingDetail");
+const css = pageCss(root, page);
+writeFileSync("my-website/pages/ListingDetailPage.css", css);
+console.log("ListingDetailPage.css written,", css.length, "chars, CR present:", css.includes("\r"));
+console.log("NEW_DIGEST:", plan.digest);
+console.log("plan CR:", plan.content.includes("\r"), "| revision:", plan.metadata.revision, "| status:", plan.metadata.status);

@@ -1,4 +1,4 @@
-// ds-page-plan: docs/plans/pages/AirbnbBoutiqueStays.md 3367889556364b4c27c1e5c313ae82ef0bf5b663e9d167b6d3889119b43246ca
+// ds-page-plan: docs/plans/pages/AirbnbBoutiqueStays.md 693e057a31172f265068baef9fdd82b02de0f69809460a5a52b465697fdd8d4b
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Callout } from "@/components/Callout";

@@ -1,7 +1,7 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 11
+revision: 12
 status: approved
 source_kind: spec
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
@@ -26,6 +26,8 @@ Revision 9 fixes two rendered defects the student confirmed on 2026-12-15, both 
 Revision 10 refreshes one catalog hash and nothing else. Card revision 12 appended a single scoped declaration — `.ds-card--default .ds-card__star { color: var(--color-primary); }`, a deliberate deviation from Figma's #222222 that Card's own §6 and §20 record as an instructed deviation rather than a match — so Card's `cssHash` moves to 31ca0360 while its `codeHash` stays at 526e44d7, because that revision changed no TypeScript. No section, item, prop, binding, layout declaration or sentence of copy changes here, so both page files keep exactly the markup and CSS revision 9 generated and only their digest line moves. The visible effect on these pages is that the star in each of Home's twelve stay cards renders #FF385C instead of #222222; the two escape-offer cards on Home and the reservation card on /listing keep the source's #222222 star, because the rule is scoped to `type="default"`.
 
 Revision 11 refreshes one catalog hash again, and the reason is a mistake rather than a design change. `pnpm ds:guard` reported one error, G10, at `src/components/Card/Card.css:463`: the comment revision 12 had appended to Card's CSS quoted the source's star colour as a literal, and G10 scans component CSS for hard-coded colours without skipping comments. The comment was reworded — no selector, declaration or value changed, and Card renders identically, which `pnpm ai:check Card` and `pnpm ai:verify Card` (10 stories, 10 play functions) confirmed again, with `pnpm ds:guard` returning to 0 errors and its 17 pre-existing warnings. The file's bytes moved, so Card's `cssHash` moved from 31ca0360 to f2bdaa9a while `codeHash` stays at 526e44d7. That also invalidates the Card review recorded minutes earlier, so one more `pnpm ds:review Card` is needed before the page checks can pass, though nothing about what that review covers has changed. No section, item, prop, binding, layout declaration or sentence of copy changes here, so both page files keep exactly the markup and CSS revision 9 generated and only their digest line moves.
+
+Revision 12 fixes two /listing defects the student reported on 2026-12-15, both measured in Chromium at 1440x1024 against the running site before anything was changed. First, the review dimension tags were still not paired with their own reviews. Each pair section placed its children in DOM order tag-mei, tag-daniel, review-mei, review-daniel into a two-column row-major grid whose one 24px gap served both axes, so every tag floated a full gutter above the review block — measured 24px from each tag's bottom to its review's top for all five pairs, with the left edges already aligned (delta 0) and every tag 20 high — and because a tag and its review sat in different grid rows, a dimension filter hiding one pair reflowed the surviving pair side by side: with Cleanliness selected, tag-mei measured x 160 while review-mei moved to x 732 in the same row (delta 572), and Check-in behaved the same. The two four-item sections now order their children as alternating pairs (tag-mei, review-mei, tag-daniel, review-daniel; tag-sofia, review-sofia, tag-aiko, review-aiko) and become two-row column-flow grids — `grid-template-columns: repeat(2, minmax(0, 1fr))`, `grid-template-rows: repeat(2, minmax(0, auto))`, `grid-auto-flow: column` — keeping the 24px column gap (`calc(var(--spacing) * 6)`) with a small `calc(var(--spacing) * 1)` row gap, so each tag sits directly above its own review; review-pair-3 keeps its single column with the same row-gap treatment. Because the tag and the review of a pair share one hidden condition and each pair is now DOM-adjacent, hiding a pair leaves the surviving pair's tag directly above its own review in the first column, with no side-by-side reflow. This supersedes revision 9's decision to leave `grid-auto-flow` alone (Q-32): column-major flow is only dangerous with the old tag-tag-review-review DOM order; with the alternating pair order it is what keeps a pair together when the other pair hides. Revision 9's `justify-items: start` and `align-items: start` stay, so tags remain compact 20-high bars. Second, /listing had no way back to Home. One new section, back-home, sits between the header and the photo grid and holds the kit Link part with `href: "/"` and the label "← Back to stays": Link already renders a real anchor and P05 forbids navigation code in a page file, so a Button with a location handler is not compliant and the Card part is not touched. The Link catalog check of 2026-12-15 permits this new page use (Q-37). Page CSS keeps the link left-aligned on its own thin row; because the root grid's row-gap is a uniform 64px and CSS grid has no per-row gap, the small vertical gaps above and below the row — 8px each, the documented scale's smallest step — come from `margin-block: 0 calc(var(--spacing) * -14)` on the header section and `margin-block: calc(var(--spacing) * -14) 0` on the photo-grid section, allowlisted properties and token multiples only, deterministic for any header height (Q-38). Every section from photo-grid down moves one grid row and info-right's span becomes 5 / 8. No part changes, no part CSS is overridden, no copy changes beyond the student's new label, and every length stays a Layout token. Home keeps exactly the markup and CSS revision 9 generated, so only its digest line moves.
 
 ```page-spec
 {
@@ -436,6 +438,12 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
           ]
         },
         {
+          "id": "back-home",
+          "items": [
+            { "id": "back-home-link", "component": "Link", "props": { "variant": "default", "href": "/" }, "children": ["← Back to stays"], "states": ["default"] }
+          ]
+        },
+        {
           "id": "photo-grid",
           "items": [
             { "id": "photo-main", "image": "detail-house-front", "alt": "Palm Court Pool Villa front and pool courtyard" },
@@ -624,7 +632,6 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
           "id": "review-pair-1",
           "items": [
             { "id": "tag-mei", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review1Hidden", "purpose": "True when no selected dimension matches Mei's review" } }, "children": ["Cleanliness"], "states": ["default"] },
-            { "id": "tag-daniel", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review2Hidden", "purpose": "True when no selected dimension matches Daniel's review" } }, "children": ["Check-in"], "states": ["default"] },
             {
               "id": "review-mei",
               "component": "Review",
@@ -632,6 +639,7 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
               "bindings": { "avatarSrc": { "name": "reviewAvatar1", "purpose": "Mei's avatar picture users-icon1.png" }, "hidden": { "name": "review1Hidden", "purpose": "True when no selected dimension matches Mei's review" } },
               "states": ["default"]
             },
+            { "id": "tag-daniel", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review2Hidden", "purpose": "True when no selected dimension matches Daniel's review" } }, "children": ["Check-in"], "states": ["default"] },
             {
               "id": "review-daniel",
               "component": "Review",
@@ -645,7 +653,6 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
           "id": "review-pair-2",
           "items": [
             { "id": "tag-sofia", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review3Hidden", "purpose": "True when no selected dimension matches Sofia's review" } }, "children": ["Location"], "states": ["default"] },
-            { "id": "tag-aiko", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review4Hidden", "purpose": "True when no selected dimension matches Aiko's review" } }, "children": ["Value"], "states": ["default"] },
             {
               "id": "review-sofia",
               "component": "Review",
@@ -653,6 +660,7 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
               "bindings": { "avatarSrc": { "name": "reviewAvatar3", "purpose": "Sofia's avatar picture users-icon3.png" }, "hidden": { "name": "review3Hidden", "purpose": "True when no selected dimension matches Sofia's review" } },
               "states": ["default"]
             },
+            { "id": "tag-aiko", "component": "Tag", "props": { "tone": "neutral", "size": "sm" }, "bindings": { "hidden": { "name": "review4Hidden", "purpose": "True when no selected dimension matches Aiko's review" } }, "children": ["Value"], "states": ["default"] },
             {
               "id": "review-aiko",
               "component": "Review",
@@ -829,31 +837,32 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
           "margin-inline": "auto",
           "padding-inline": "calc(var(--spacing) * 20)"
         },
-        "header": { "grid-row": "1", "grid-column": "1 / -1" },
+        "header": { "margin-block": "0 calc(var(--spacing) * -14)", "grid-row": "1", "grid-column": "1 / -1" },
         "header-menu": { "position": "absolute", "top": "calc(var(--spacing) * 20.25)", "right": "calc(var(--spacing) * 40)" },
-        "photo-grid": { "display": "grid", "grid-template-columns": "repeat(6, minmax(0, 1fr))", "grid-template-rows": "repeat(2, calc(var(--spacing) * 72))", "gap": "calc(var(--spacing) * 2)", "grid-row": "2", "grid-column": "1 / -1" },
+        "back-home": { "grid-row": "2", "grid-column": "1 / -1" },
+        "photo-grid": { "margin-block": "calc(var(--spacing) * -14) 0", "display": "grid", "grid-template-columns": "repeat(6, minmax(0, 1fr))", "grid-template-rows": "repeat(2, calc(var(--spacing) * 72))", "gap": "calc(var(--spacing) * 2)", "grid-row": "3", "grid-column": "1 / -1" },
         "photo-main": { "grid-column": "1 / 5", "grid-row": "1 / 3", "width": "100%", "height": "100%" },
         "photo-living": { "grid-column": "5", "grid-row": "1", "width": "100%", "height": "100%" },
         "photo-bedroom": { "grid-column": "6", "grid-row": "1", "width": "100%", "height": "100%" },
         "photo-kitchen": { "grid-column": "5", "grid-row": "2", "width": "100%", "height": "100%" },
         "photo-bath": { "grid-column": "6", "grid-row": "2", "width": "100%", "height": "100%" },
-        "show-all-photos": { "display": "flex", "justify-content": "flex-end", "grid-row": "3", "grid-column": "1 / -1" },
-        "info-left": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 3)", "grid-row": "4", "grid-column": "1" },
-        "info-host": { "display": "flex", "gap": "calc(var(--spacing) * 3)", "align-items": "center", "grid-row": "5", "grid-column": "1" },
+        "show-all-photos": { "display": "flex", "justify-content": "flex-end", "grid-row": "4", "grid-column": "1 / -1" },
+        "info-left": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 3)", "grid-row": "5", "grid-column": "1" },
+        "info-host": { "display": "flex", "gap": "calc(var(--spacing) * 3)", "align-items": "center", "grid-row": "6", "grid-column": "1" },
         "host-avatar": { "width": "calc(var(--spacing) * 12)", "height": "calc(var(--spacing) * 12)", "flex-shrink": "0" },
-        "info-right": { "align-self": "start", "grid-row": "4 / 7", "grid-column": "2" },
-        "reviews-heading": { "grid-row": "7", "grid-column": "1 / -1" },
-        "reviews-scale": { "grid-row": "8", "grid-column": "1" },
-        "reviews-filters": { "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "gap": "calc(var(--spacing) * 2)", "align-content": "flex-start", "align-self": "start", "grid-row": "8", "grid-column": "2" },
-        "review-pair-1": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "9", "grid-column": "1 / -1" },
-        "review-pair-2": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "10", "grid-column": "1 / -1" },
-        "review-pair-3": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "gap": "calc(var(--spacing) * 6)", "justify-items": "start", "align-items": "start", "grid-row": "11", "grid-column": "1 / -1" },
-        "reviews-more": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "justify-items": "start", "grid-row": "12", "grid-column": "1 / -1" },
-        "things-to-know": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "grid-row": "13", "grid-column": "1 / -1" },
-        "footer-breadcrumb": { "display": "flex", "gap": "calc(var(--spacing) * 2)", "align-items": "center", "grid-row": "14", "grid-column": "1 / -1" },
-        "footer-help": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "grid-row": "15", "grid-column": "1 / -1" },
-        "footer-legal": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "align-items": "center", "grid-row": "16", "grid-column": "1 / -1" },
-        "photo-overlay": { "grid-row": "17", "grid-column": "1 / -1" },
+        "info-right": { "align-self": "start", "grid-row": "5 / 8", "grid-column": "2" },
+        "reviews-heading": { "grid-row": "8", "grid-column": "1 / -1" },
+        "reviews-scale": { "grid-row": "9", "grid-column": "1" },
+        "reviews-filters": { "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "gap": "calc(var(--spacing) * 2)", "align-content": "flex-start", "align-self": "start", "grid-row": "9", "grid-column": "2" },
+        "review-pair-1": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "grid-template-rows": "repeat(2, minmax(0, auto))", "grid-auto-flow": "column", "column-gap": "calc(var(--spacing) * 6)", "row-gap": "calc(var(--spacing) * 1)", "justify-items": "start", "align-items": "start", "grid-row": "10", "grid-column": "1 / -1" },
+        "review-pair-2": { "display": "grid", "grid-template-columns": "repeat(2, minmax(0, 1fr))", "grid-template-rows": "repeat(2, minmax(0, auto))", "grid-auto-flow": "column", "column-gap": "calc(var(--spacing) * 6)", "row-gap": "calc(var(--spacing) * 1)", "justify-items": "start", "align-items": "start", "grid-row": "11", "grid-column": "1 / -1" },
+        "review-pair-3": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "grid-template-rows": "repeat(2, minmax(0, auto))", "row-gap": "calc(var(--spacing) * 1)", "justify-items": "start", "align-items": "start", "grid-row": "12", "grid-column": "1 / -1" },
+        "reviews-more": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "justify-items": "start", "grid-row": "13", "grid-column": "1 / -1" },
+        "things-to-know": { "display": "grid", "grid-template-columns": "minmax(0, 1fr)", "row-gap": "calc(var(--spacing) * 2)", "grid-row": "14", "grid-column": "1 / -1" },
+        "footer-breadcrumb": { "display": "flex", "gap": "calc(var(--spacing) * 2)", "align-items": "center", "grid-row": "15", "grid-column": "1 / -1" },
+        "footer-help": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "grid-row": "16", "grid-column": "1 / -1" },
+        "footer-legal": { "display": "flex", "gap": "calc(var(--spacing) * 6)", "align-items": "center", "grid-row": "17", "grid-column": "1 / -1" },
+        "photo-overlay": { "grid-row": "18", "grid-column": "1 / -1" },
         "overlay-photo-1": { "width": "100%", "height": "auto" },
         "overlay-photo-2": { "width": "100%", "height": "auto" },
         "overlay-photo-3": { "width": "100%", "height": "auto" },
@@ -913,4 +922,10 @@ Revision 11 refreshes one catalog hash again, and the reason is a mistake rather
 
 | Q-35 | Revision 11 — Card's `cssHash` after a comment fix. `pnpm ds:guard` reported one error, G10, at `src/components/Card/Card.css:463`: the comment Card revision 12 appended quoted the source's star colour as a literal `#222222`, and G10 scans component CSS for hard-coded colours without skipping comments. The comment was reworded; no selector, declaration or value changed and Card renders identically, confirmed by `pnpm ai:check Card` and `pnpm ai:verify Card` (10 stories, 10 plays) passing again and `pnpm ds:guard` returning to 0 errors with its 17 pre-existing warnings. The bytes moved, so `cssHash` moved from 31ca0360 to f2bdaa9a while `codeHash` stays 526e44d7, which invalidates the review the student had just completed. Choices: A refresh the hash here and ask the student to review Card once more; B restore the literal in the comment to keep the old hash, leaving a guard error in the tree; C leave the hash stale and let both page checks block indefinitely. Impact: none on layout, markup, copy or rendering — only the catalog block and the two digest lines. | A, as an AI interpretation forced by a guard error this AI introduced, surfaced here for the student to reject at approval | AI interpretation, surfaced at approval |
 
-All questions are resolved, so `open_questions: 0`. Every row above records either a choice the student made in chat or a kit rule with its evidence. Revision 9 supersedes Q-17's card-width decision and Q-03's Tile wrapper, the latter already replaced in revision 7; revision 10 adds Q-34; revision 11 adds Q-35, and neither changes any layout, markup or copy.
+| Q-36 | Revision 12 — the review dimension tags were not paired with their own reviews, measured in Chromium at 1440x1024 before any change: in all five pairs the tag bottom sat 24px above the review top (the one full shared gutter) with the left edges aligned (delta 0) and every tag 20 high, and selecting any dimension filter put the surviving tag and review side by side in the same grid row (Cleanliness: tag x 160, review x 732, delta 572; Check-in the same), because the DOM order tag, tag, review, review in a two-column row-major grid puts a tag and its own review in different rows. Choices: A reorder each section's children to alternating pair order (tag-mei, review-mei, tag-daniel, review-daniel; tag-sofia, review-sofia, tag-aiko, review-aiko) and make each pair section a two-row column-flow grid — grid-template-columns repeat(2, minmax(0, 1fr)), grid-template-rows repeat(2, minmax(0, auto)), grid-auto-flow column, column-gap kept at calc(var(--spacing) * 6), row-gap calc(var(--spacing) * 1) — with review-pair-3 keeping its single column and the same row-gap treatment / B keep the row-major flow / C leave it as it renders. Impact: FR-041's tag placement and the dimension filters, which hide whole pairs. | A, student instruction of 2026-12-15 (the exact properties were given in the instruction); supersedes Q-32's "leave grid-auto-flow alone", which protected the old tag-tag-review-review DOM order this revision removes | answered |
+
+| Q-37 | Revision 12 — /listing had no way back to Home. The Link part renders a real anchor and P05 forbids navigation code in a page file, so a Button with a location handler is not compliant and the Card part is not touched. Choices: A one new back-home section between the header and the photo grid holding the kit Link with href "/" and the label "← Back to stays" / B leave the page without a way back. Impact: one new section and a one-row shift on /listing; no part changes. Link catalog check (pnpm ds:catalog Link, 2026-12-15): Status approved_scope, Page use allowed within the reviewed scope; the planned use (variant default, size md, disabled false, external false, icon false, states default, href "/") matches the reviewed scope's first entry exactly, like the already-checked crumb-home, so a new page use is permitted; the Visual needs_review note (token values changed) does not block page use and is reported. | A, student instruction of 2026-12-15 (the exact label and placement were given in the instruction) | answered |
+
+| Q-38 | Revision 12 — the small vertical gaps above and below the thin back-home row. The root grid's row-gap is a uniform 64px and CSS grid has no per-row gap; the page-CSS allowlist (scripts/lib/page-plan.mjs layoutProperties) admits margin-block on sections. Choices: A margin-block 0 calc(var(--spacing) * -14) on the header and margin-block calc(var(--spacing) * -14) 0 on the photo-grid, which yields exactly 8px above and below the link row for any header height (8px is the documented spacing scale's smallest step); the back-home row itself takes no margin / B leave the standard 64px gaps around the link row / C absolutely position the link like header-menu, which needs a fragile magic top value and leaves an empty 128px band. Impact: the density between /listing's header, the back link and the photo grid only. | A (AI interpretation from the kit's page-CSS allowlist and the student's "small vertical gaps above and below ... token multiples only", surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
+
+All questions are resolved, so `open_questions: 0`. Every row above records either a choice the student made in chat or a kit rule with its evidence. Revision 9 supersedes Q-17's card-width decision and Q-03's Tile wrapper, the latter already replaced in revision 7; revision 10 adds Q-34; revision 11 adds Q-35, and neither changes any layout, markup or copy; revision 12 adds Q-36 to Q-38, supersedes Q-32's grid-auto-flow clause and changes only /listing: its review pair sections, the new back-home row, the two neighbour margins that tighten its gaps, and the grid-row numbers below it.
