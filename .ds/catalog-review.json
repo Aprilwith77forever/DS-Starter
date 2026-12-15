@@ -1796,7 +1796,10 @@
         {
           "props": {
             "type": "main",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
           },
           "states": [
             "default",
@@ -1806,7 +1809,10 @@
         {
           "props": {
             "type": "stays",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
           },
           "states": [
             "default",
@@ -1816,7 +1822,36 @@
         {
           "props": {
             "type": "expanded",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "type": "main",
+            "menuOpen": false,
+            "overlay": true,
+            "showSearch": true,
+            "surface": "solid"
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "type": "main",
+            "menuOpen": false,
+            "overlay": true,
+            "showSearch": false,
+            "surface": "translucent"
           },
           "states": [
             "default",
@@ -1824,8 +1859,8 @@
           ]
         }
       ],
-      "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation; appearance:true, keyboard:true; ",
-      "reviewedAt": "2026-12-14T16:16:20.178Z",
+      "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation, MainNavigationOverlay, MainNavigationTranslucentNoSearch; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-15T06:04:03.465Z",
       "note": "",
       "checklist": [
         {
@@ -1843,7 +1878,10 @@
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
             "type": "main",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
           }
         },
         {
@@ -1851,7 +1889,10 @@
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
             "type": "stays",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
           }
         },
         {
@@ -1859,14 +1900,39 @@
           "file": "src\\components\\Navigation\\Navigation.stories.tsx",
           "props": {
             "type": "expanded",
-            "menuOpen": false
+            "menuOpen": false,
+            "overlay": false,
+            "showSearch": true,
+            "surface": "solid"
+          }
+        },
+        {
+          "story": "MainNavigationOverlay",
+          "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+          "props": {
+            "type": "main",
+            "menuOpen": false,
+            "overlay": true,
+            "showSearch": true,
+            "surface": "solid"
+          }
+        },
+        {
+          "story": "MainNavigationTranslucentNoSearch",
+          "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+          "props": {
+            "type": "main",
+            "menuOpen": false,
+            "overlay": true,
+            "showSearch": false,
+            "surface": "translucent"
           }
         }
       ],
       "behavior": {
         "decision": "approved",
-        "codeHash": "ade9cf2d1179267b7b269bb2eb562ee86828092dc678bf6b455a1da5f8cd4760",
-        "cssHash": "b4192942405e2f1e6b3310f9f326232e1ca8014e448e44aaf300fa257312e791",
+        "codeHash": "c57911bb90e2f2bed47303f7e429fa36b689311e3650346bed5269cff0d183a3",
+        "cssHash": "ed585285ecc6b8f0ed7f2d4c18e3130122342a296918535b6187892d6633564b",
         "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
       },
       "visual": {
@@ -4464,6 +4530,278 @@
         "visual": {
           "decision": "approved",
           "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        }
+      }
+    },
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "main",
+              "menuOpen": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "stays",
+              "menuOpen": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "expanded",
+              "menuOpen": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-14T16:16:20.178Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main",
+              "menuOpen": false
+            }
+          },
+          {
+            "story": "StaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "stays",
+              "menuOpen": false
+            }
+          },
+          {
+            "story": "ExpandedStaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "expanded",
+              "menuOpen": false
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "ade9cf2d1179267b7b269bb2eb562ee86828092dc678bf6b455a1da5f8cd4760",
+          "cssHash": "b4192942405e2f1e6b3310f9f326232e1ca8014e448e44aaf300fa257312e791",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "stays",
+              "menuOpen": false,
+              "overlay": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "expanded",
+              "menuOpen": false,
+              "overlay": false
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          },
+          {
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": true
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigation, StaysNavigation, ExpandedStaysNavigation, MainNavigationOverlay; appearance:true, keyboard:true; yes",
+        "reviewedAt": "2026-12-15T04:11:57.731Z",
+        "note": "yes",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": false
+            }
+          },
+          {
+            "story": "StaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "stays",
+              "menuOpen": false,
+              "overlay": false
+            }
+          },
+          {
+            "story": "ExpandedStaysNavigation",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "expanded",
+              "menuOpen": false,
+              "overlay": false
+            }
+          },
+          {
+            "story": "MainNavigationOverlay",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": true
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "b373b991064153aa48004e3bf32573ca100a053623f2287494e93b2d3aeeca7f",
+          "cssHash": "1baa26523241ad80f71ea4d2d22791e1a08092a76422c25381502fa33d5c11f2",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2405-2512&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": true,
+              "showSearch": false,
+              "surface": "translucent"
+            },
+            "states": [
+              "default",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigationTranslucentNoSearch; appearance:true, keyboard:true; ",
+        "reviewedAt": "2026-12-15T05:30:48.684Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigationTranslucentNoSearch",
+            "file": "src\\components\\Navigation\\Navigation.stories.tsx",
+            "props": {
+              "type": "main",
+              "menuOpen": false,
+              "overlay": true,
+              "showSearch": false,
+              "surface": "translucent"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "c57911bb90e2f2bed47303f7e429fa36b689311e3650346bed5269cff0d183a3",
+          "cssHash": "ed585285ecc6b8f0ed7f2d4c18e3130122342a296918535b6187892d6633564b",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
         }
       }
     }

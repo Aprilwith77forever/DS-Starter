@@ -67,6 +67,26 @@ export interface NavigationProps extends HTMLAttributes<HTMLDivElement> {
   menuLabel?: string;
   /** Whether the consumer's menu is showing; drives `aria-expanded` only. */
   menuOpen?: boolean;
+  /**
+   * Main only: paints no surface and no border color, so a photo the consumer
+   * places behind the bar shows through it. The border keeps its width, so the
+   * bar's height and every layout measurement stay unchanged.
+   */
+  overlay?: boolean;
+  /**
+   * Main only: when false, the search pill — the frame the source names
+   * "Drop down" — is hidden, and the bar keeps only the logo and login
+   * clusters, spread by its existing layout. Stays ignores the prop because
+   * the pill is that variant's whole content; Expanded never renders one.
+   */
+  showSearch?: boolean;
+  /**
+   * Main only: "translucent" paints no color of its own and shows a
+   * half-opacity raised-white haze over whatever the consumer places behind
+   * the bar, composing to the source's fifty-percent white. "solid" keeps the
+   * reviewed opaque painting, transparent or not as `overlay` decides.
+   */
+  surface?: "solid" | "translucent";
 }
 
 /**
@@ -99,11 +119,23 @@ export const Navigation = forwardRef<HTMLDivElement, NavigationProps>(function N
     onMenuToggle,
     menuLabel = "Menu",
     menuOpen = false,
+    overlay = false,
+    showSearch = true,
+    surface = "solid",
     ...rest
   },
   ref,
 ) {
-  const classes = ["ds-navigation", `ds-navigation--${type}`, className]
+  const classes = [
+    "ds-navigation",
+    `ds-navigation--${type}`,
+    type === "main" && overlay ? "ds-navigation--overlay" : null,
+    type === "main" && !showSearch ? "ds-navigation--hide-search" : null,
+    type === "main" && surface === "translucent"
+      ? "ds-navigation--surface-translucent"
+      : null,
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 

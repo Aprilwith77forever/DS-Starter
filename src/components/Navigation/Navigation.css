@@ -313,3 +313,51 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* ── Revision 4: the over-photo Main bar, `overlay`. The surface and the
+   border color go fully transparent so the page's photo shows through the
+   logo, labels and buttons; the border keeps its width, so the bar's 81
+   height and every consumer's layout are identical with the prop on or off.
+   `transparent` is a keyword, not a color literal, so no token is involved
+   and G10 has nothing to scan. Main only: the modifier is scoped to
+   --main, and Stays and Expanded keep their reviewed surfaces. ── */
+
+.ds-navigation--main.ds-navigation--overlay {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* ── Revision 5. `showSearch`: the over-photo Main bar hides the search pill
+   — the source frame named "Drop down" — and its two clusters spread by the
+   existing space-between. The direct-child selector keeps the reach inside
+   this part, and scoping to --main leaves Stays, whose root is the pill, and
+   Expanded untouched. ── */
+
+.ds-navigation--main.ds-navigation--hide-search > .ds-navigation__pill {
+  display: none;
+}
+
+/* ── Revision 5. `surface: "translucent"`: the bar paints no color of its own
+   (same keywords and box as the overlay rule above, so the 81 height and
+   padding stay reviewed) and shows a generated haze box instead — the raised
+   white token at half opacity, composited over whatever the consumer places
+   behind the bar, which renders the source's fifty-percent white result
+   without an alpha token or a color literal. The pseudo-element sits inside
+   the bar's own box: below its content, above the page behind it. It is a
+   generated box, not a DOM node, so nothing focusable or hittable is added. ── */
+
+.ds-navigation--main.ds-navigation--surface-translucent {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-navigation--main.ds-navigation--surface-translucent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface-raised);
+  opacity: 0.5;
+}
+

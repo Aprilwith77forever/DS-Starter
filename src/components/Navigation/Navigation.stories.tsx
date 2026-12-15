@@ -370,3 +370,72 @@ export const ExpandedNavigationInteractive: Story = {
     await expect(root.querySelector(".ds-navigation__login")).toBeNull();
   },
 };
+
+/**
+ * Revision 4 — the Main bar with `overlay`: no surface and no border color, so
+ * a photo the page places behind the header shows through it. The gradient
+ * backdrop stands in for that photo; the play asserts the bar itself paints
+ * nothing while its reviewed geometry, pill surface and typography stay put.
+ * No callback is passed, so the part still renders no button, link or field.
+ */
+export const MainNavigationOverlay: Story = {
+  args: { overlay: true },
+  parameters: { layout: "fullscreen" },
+  render: (args) => (
+    <div style={{ background: "linear-gradient(180deg, #7fb2d9 0%, #3f6b4f 100%)" }}>
+      <Navigation {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByTestId("ds-navigation");
+    await expect(styleOf(root)?.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(styleOf(root)?.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+    /* The border keeps its width, so the reviewed geometry is unchanged. */
+    await expect(styleOf(root)?.borderTopWidth).toBe("1px");
+    await expect(styleOf(root)?.paddingLeft).toBe("80px");
+    /* The pill keeps its own reviewed surface and the labels their color. */
+    await expect(styleOf(root.querySelector(".ds-navigation__pill"))?.backgroundColor).toBe(
+      "rgb(255, 255, 255)",
+    );
+    await expect(styleOf(root.querySelector(".ds-navigation__label"))?.color).toBe(
+      "rgb(34, 34, 34)",
+    );
+    await expect(root.querySelectorAll(INTERACTIVE)).toHaveLength(0);
+  },
+};
+
+/**
+ * Revision 5 — the Main bar over a photo with `showSearch` off and
+ * `surface: "translucent"`. The bar itself paints no color, the search pill is
+ * hidden, and a generated half-opacity raised-white haze composites over the
+ * backdrop, rendering the source's fifty-percent white. No callback is passed,
+ * so the bar still contains no button, field or link.
+ */
+export const MainNavigationTranslucentNoSearch: Story = {
+  args: { overlay: true, showSearch: false, surface: "translucent" },
+  parameters: { layout: "fullscreen" },
+  render: (args) => (
+    <div style={{ background: "linear-gradient(180deg, #7fb2d9 0%, #3f6b4f 100%)" }}>
+      <Navigation {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByTestId("ds-navigation");
+    /* The bar paints no color of its own; the haze carries the surface. */
+    await expect(styleOf(root)?.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(styleOf(root)?.borderColor).toBe("rgba(0, 0, 0, 0)");
+    const haze = root.ownerDocument.defaultView?.getComputedStyle(root, "::before");
+    await expect(haze?.opacity).toBe("0.5");
+    await expect(haze?.backgroundColor).toBe("rgb(255, 255, 255)");
+    /* The pill is hidden: its box collapses to zero width. */
+    const pill = root.querySelector(".ds-navigation__pill");
+    await expect(pill?.getBoundingClientRect().width ?? -1).toBe(0);
+    /* The reviewed geometry is unchanged: 81 height via padding and border. */
+    await expect(styleOf(root)?.paddingLeft).toBe("80px");
+    await expect(styleOf(root)?.borderTopWidth).toBe("1px");
+    await expect(root.getBoundingClientRect().height).toBe(81);
+    await expect(root.querySelectorAll(INTERACTIVE)).toHaveLength(0);
+  },
+};
