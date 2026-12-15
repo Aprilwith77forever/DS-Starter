@@ -1,7 +1,7 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 12
+revision: 13
 status: approved
 source_kind: spec
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
@@ -90,7 +90,7 @@ Revision 12 fixes two /listing defects the student reported on 2026-12-15, both 
     },
     "Review": {
       "codeHash": "07ecfd0365862fd5f9990b441dadff2ed30268ad3ff6f582861e14b5a5ae3361",
-      "cssHash": "ed9925347e86776e9a658759e1cd92302e0a12a16956143d7b60c85ebfd20a7e",
+      "cssHash": "1491009a5924297c66ec12b4ea82a57c427f3910f66ae2a6fd1cf41cd8e1e6d5",
       "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de",
       "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
     },
@@ -929,3 +929,7 @@ Revision 12 fixes two /listing defects the student reported on 2026-12-15, both 
 | Q-38 | Revision 12 — the small vertical gaps above and below the thin back-home row. The root grid's row-gap is a uniform 64px and CSS grid has no per-row gap; the page-CSS allowlist (scripts/lib/page-plan.mjs layoutProperties) admits margin-block on sections. Choices: A margin-block 0 calc(var(--spacing) * -14) on the header and margin-block calc(var(--spacing) * -14) 0 on the photo-grid, which yields exactly 8px above and below the link row for any header height (8px is the documented spacing scale's smallest step); the back-home row itself takes no margin / B leave the standard 64px gaps around the link row / C absolutely position the link like header-menu, which needs a fragile magic top value and leaves an empty 128px band. Impact: the density between /listing's header, the back link and the photo grid only. | A (AI interpretation from the kit's page-CSS allowlist and the student's "small vertical gaps above and below ... token multiples only", surfaced in the chat summary for the student at approval) | AI interpretation, surfaced at approval |
 
 All questions are resolved, so `open_questions: 0`. Every row above records either a choice the student made in chat or a kit rule with its evidence. Revision 9 supersedes Q-17's card-width decision and Q-03's Tile wrapper, the latter already replaced in revision 7; revision 10 adds Q-34; revision 11 adds Q-35, and neither changes any layout, markup or copy; revision 12 adds Q-36 to Q-38, supersedes Q-32's grid-auto-flow clause and changes only /listing: its review pair sections, the new back-home row, the two neighbour margins that tighten its gaps, and the grid-row numbers below it.
+
+## Revision 13
+
+Mechanical hash refresh for the student-approved Review plan revision 3 (light drop shadow via the existing --shadow-md token, applied 2026-12-15): Review cssHash moves ed992534 to 1491009a per pnpm ds:catalog Review after the student signed pnpm ds:review Review (2 examples, approved). codeHash 07ecfd03 unchanged, no TypeScript changed. No section, item, prop, binding, layout declaration or sentence of copy changes; both page files keep exactly the markup and CSS revision 12 generated and only their digest lines move.

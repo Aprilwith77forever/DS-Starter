@@ -1579,7 +1579,7 @@
         }
       ],
       "evidenceId": "Storybook: ReviewScale, ReviewRow; appearance:true; yes",
-      "reviewedAt": "2026-12-13T12:06:34.781Z",
+      "reviewedAt": "2026-12-15T01:35:46.564Z",
       "note": "yes",
       "checklist": [
         {
@@ -1606,12 +1606,12 @@
       "behavior": {
         "decision": "approved",
         "codeHash": "07ecfd0365862fd5f9990b441dadff2ed30268ad3ff6f582861e14b5a5ae3361",
-        "cssHash": "ed9925347e86776e9a658759e1cd92302e0a12a16956143d7b60c85ebfd20a7e",
+        "cssHash": "1491009a5924297c66ec12b4ea82a57c427f3910f66ae2a6fd1cf41cd8e1e6d5",
         "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
       },
       "visual": {
         "decision": "approved",
-        "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
+        "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
       }
     },
     "Tabs": {
@@ -4398,6 +4398,72 @@
         "visual": {
           "decision": "approved",
           "tokensHash": "f7a53a61522325bc807cb4248879b5fa4c25683dcfe04f1992733330852cdb0c"
+        }
+      }
+    },
+    {
+      "component": "Review",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "April",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2429-381&m=dev"
+        },
+        "scope": [
+          {
+            "props": {
+              "type": "scale"
+            },
+            "states": [
+              "default",
+              "static"
+            ]
+          },
+          {
+            "props": {
+              "type": "review"
+            },
+            "states": [
+              "default",
+              "static"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: ReviewScale, ReviewRow; appearance:true; yes",
+        "reviewedAt": "2026-12-13T12:06:34.781Z",
+        "note": "yes",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "ReviewScale",
+            "file": "src\\components\\Review\\Review.stories.tsx",
+            "props": {
+              "type": "scale"
+            }
+          },
+          {
+            "story": "ReviewRow",
+            "file": "src\\components\\Review\\Review.stories.tsx",
+            "props": {
+              "type": "review"
+            }
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "07ecfd0365862fd5f9990b441dadff2ed30268ad3ff6f582861e14b5a5ae3361",
+          "cssHash": "ed9925347e86776e9a658759e1cd92302e0a12a16956143d7b60c85ebfd20a7e",
+          "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "44fc55e20bf39dffabc4b973ac0a6440fb81679ddb3a4854072b9368696d7c23"
         }
       }
     }

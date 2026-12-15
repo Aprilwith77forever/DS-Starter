@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Review
-revision: 2
+revision: 3
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/kzK9A4WHeQOLS4GrcVWNeG/Redesign-Airbnb-UI-Kit?node-id=2429-381&m=dev
@@ -188,3 +188,25 @@ This part's plays have **not** been re-run yet: `pnpm ai:verify` accepts exactly
 
 **Student decision**
 Offered "Fix all four parts", "Navigation only" or "Stop, change nothing" — the four parts being Navigation, Callout, Review and Card, whose plays hardcode the old SF Pro weights — the student chose **"Fix all four parts"**: raise each affected plan one revision recording the Inter weights, update its story assertions, and re-run `ai:verify` for each. `open_questions` stays 0 and no new question is opened; both weights were already the student's explicit choice in typography revision 7.
+
+## 13. Revision 3 — light drop shadow on the review card
+
+Student instruction on 2026-12-15: the white rounded Review card on the live site lost its visible separation from the page, so add a light drop shadow to it (the student first asked on 2026-12-14, then withdrew it to save budget, and now restores it).
+
+**The change is one appended rule in `Review.css`, nothing else:**
+
+```css
+.ds-review--review {
+  box-shadow: var(--shadow-md);
+}
+```
+
+- `--shadow-md` is the existing palette token (`0 4px 12px rgba(0,0,0,.08)`, tokens.css:144) — a light shadow, and it is already used by the Notification part, so this adds no new color literal (G10-safe) and no new token.
+- Written as a second `.ds-review--review` block appended at the end of the file, the same additive pattern the Card plan uses; no reviewed rule above line 67 is edited. The card keeps its radius, white surface, width and padding exactly as reviewed.
+- The `scale` variant is untouched — the rule targets `--review` only.
+- No `Review.tsx` change: codeHash stays `07ecfd03…`; cssHash will move when applied.
+- No story change: the existing plays assert text, structure, colors and fonts, none of which a box-shadow affects. `pnpm ai:verify Review` re-confirms they still pass.
+- Consequences, stated up front: (1) the student's `pnpm ds:review Review` must be re-run after applying, because the cssHash move makes the catalog record stale and blocks page use; (2) the page plan then needs one hash-refresh revision (Review cssHash) and both page digest lines move again.
+- Figma deviation: the source draws no shadow on 2429:535. Recorded as the student's explicit instruction, same treatment as the Card star color deviation.
+
+Decision: approve revision 3 as above, or change something.

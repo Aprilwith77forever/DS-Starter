@@ -159,3 +159,9 @@
   font-weight: var(--font-weight-type-body-copy-14pt-regular);
   letter-spacing: var(--tracking-type-body-copy-14pt-regular);
 }
+
+/* Revision 3: the review card gets the palette's light elevation. The source
+   draws no shadow; this separation is the student's recorded instruction. */
+.ds-review--review {
+  box-shadow: var(--shadow-md);
+}
