@@ -4,19 +4,20 @@
   grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 93.25);
   column-gap: calc(var(--spacing) * 20);
   row-gap: calc(var(--spacing) * 16);
-  max-width: calc(var(--spacing) * 320);
+  max-width: none;
   margin-inline: auto;
   padding-inline: calc(var(--spacing) * 20);
 }
 .page-ListingDetail__header {
   margin-block: 0 calc(var(--spacing) * -14);
+  margin-inline: calc(var(--spacing) * -20);
   grid-row: 1;
   grid-column: 1 / -1;
 }
 .page-ListingDetail__header-menu {
   position: absolute;
   top: calc(var(--spacing) * 20.25);
-  right: calc(var(--spacing) * 40);
+  right: calc(var(--spacing) * 20);
 }
 .page-ListingDetail__back-home {
   grid-row: 2;
