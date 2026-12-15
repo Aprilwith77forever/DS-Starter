@@ -1,7 +1,7 @@
 ---
 kind: page
 site: AirbnbBoutiqueStays
-revision: 13
+revision: 14
 status: approved
 source_kind: spec
 source_ref: my-docs/specs/plan.md; my-docs/specs/spec.md; my-website/figma/Home.png (saved from frame 2520:1263, blank; specs confirm 2674-2529, student kept the blank picture on 2026-12-13); my-website/figma/ListingDetail.png (saved from frame 2520:1264, blank; specs confirm 2675-3362, student kept the blank picture on 2026-12-13)
@@ -382,8 +382,8 @@ Revision 12 fixes two /listing defects the student reported on 2026-12-15, both 
           "margin-inline": "auto",
           "padding-inline": "calc(var(--spacing) * 20)"
         },
-        "header": { "grid-row": "1", "grid-column": "1" },
-        "hero-photo": { "position": "relative", "overflow": "hidden", "height": "calc(var(--spacing) * 95)", "grid-row": "2", "grid-column": "1" },
+        "header": { "margin-inline": "calc(var(--spacing) * -20)", "grid-row": "1", "grid-column": "1" },
+        "hero-photo": { "margin-inline": "calc(var(--spacing) * -20)", "position": "relative", "overflow": "hidden", "height": "calc(var(--spacing) * 95)", "grid-row": "2", "grid-column": "1" },
         "hero-background": { "position": "absolute", "top": "0", "left": "0", "width": "100%", "height": "auto" },
         "hero-copy": { "grid-row": "3", "grid-column": "1" },
         "hero-search": { "display": "flex", "justify-content": "center", "align-items": "center", "position": "relative", "grid-row": "2", "grid-column": "1" },
@@ -933,3 +933,7 @@ All questions are resolved, so `open_questions: 0`. Every row above records eith
 ## Revision 13
 
 Mechanical hash refresh for the student-approved Review plan revision 3 (light drop shadow via the existing --shadow-md token, applied 2026-12-15): Review cssHash moves ed992534 to 1491009a per pnpm ds:catalog Review after the student signed pnpm ds:review Review (2 examples, approved). codeHash 07ecfd03 unchanged, no TypeScript changed. No section, item, prop, binding, layout declaration or sentence of copy changes; both page files keep exactly the markup and CSS revision 12 generated and only their digest lines move.
+
+## Revision 14
+
+Student report of 2026-12-15: on screen the Home header and the hero background photo show white bands on both sides instead of meeting the edge. Cause, measured: the root keeps max-width 1280 with padding-inline 80, so every section — header and hero included — is confined to the 1120 content band, while `my-docs/specs/plan.md` section 2 describes the hero band as "full width". The student chose the light option offered in chat: cancel the root inset for these two sections only, so each spans the full 1280 root box (x 80 to 1360 at a 1440 window) while the rest of the page and the 1120 card row stay exactly as revision 9 measured them. Mechanism, page CSS only: `margin-inline: calc(var(--spacing) * -20)` added to Home's header and hero-photo blocks — an allowlisted property at a negative token multiple, the same pattern revision 12's margin-block gaps use. The Navigation part fills its section and keeps its own 80 inner padding, so its content does not move; the hero image is absolutely positioned at width 100%, so it paints the wider band untouched; hero-copy and hero-search are separate sections and stay in the content band. /listing is not touched. No part changes, no signing needed. Outer page margin remains when the window is wider than 1280; the student accepted this trade against the full-bleed option, which the layout allowlist blocks because it forbids viewport units.

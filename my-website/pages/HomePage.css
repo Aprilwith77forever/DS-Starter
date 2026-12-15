@@ -7,10 +7,12 @@
   padding-inline: calc(var(--spacing) * 20);
 }
 .page-Home__header {
+  margin-inline: calc(var(--spacing) * -20);
   grid-row: 1;
   grid-column: 1;
 }
 .page-Home__hero-photo {
+  margin-inline: calc(var(--spacing) * -20);
   position: relative;
   overflow: hidden;
   height: calc(var(--spacing) * 95);
